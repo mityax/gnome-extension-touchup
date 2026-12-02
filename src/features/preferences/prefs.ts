@@ -11,10 +11,13 @@ import {MiscPage} from "$src/features/preferences/pages/miscPage";
 import Gio from "gi://Gio";
 import {assetsGResourceFile} from "$src/config";
 import {GesturesPage} from "$src/features/preferences/pages/gesturesPage";
+import {initGettext} from "$src/utils/i18n";
 
 
 export default class TouchUpPreferences extends ExtensionPreferences {
     async fillPreferencesWindow(window: Adw.PreferencesWindow) {
+        initGettext((msgid) => this.gettext(msgid));
+
         // @ts-ignore
         initSettings(this.getSettings());
 

@@ -6,6 +6,7 @@ import {randomChoice} from "$src/utils/utils";
 import Gio from "gi://Gio";
 import Pango from "gi://Pango";
 import {donationPlatforms, feedbackPlatforms} from "$src/config";
+import {_} from "$src/utils/i18n";
 
 
 export class DonationsPage extends Adw.PreferencesPage {
@@ -16,7 +17,7 @@ export class DonationsPage extends Adw.PreferencesPage {
     constructor() {
         super({
             name: 'donations',
-            title: "Support",
+            title: _("Support"),
             icon_name: 'emote-love-symbolic',
         });
 
@@ -27,15 +28,15 @@ export class DonationsPage extends Adw.PreferencesPage {
             ]
         }));
         this.add(buildPreferencesGroup({
-            title: 'Support by Donation',
-            description: 'Choose a platform below to make a donation – even a dollar a month helps!',
+            title: _('Support by Donation'),
+            description: _('Choose a platform below to make a donation – even a dollar a month helps!'),
             children: [
                 this.buildDonateOptions(),
             ],
         }));
         this.add(buildPreferencesGroup({
-            title: 'Leave Feedback or Ideas',
-            description: 'Do you like TouchUp? Leave your feedback, rating or ideas!',
+            title: _('Leave Feedback or Ideas'),
+            description: _('Do you like TouchUp? Leave your feedback, rating or ideas!'),
             children: this.buildFeedbackCards(),
         }));
     }
@@ -50,7 +51,7 @@ export class DonationsPage extends Adw.PreferencesPage {
             cssClasses: ['title-2'],
             halign: Gtk.Align.START,
             label: randomChoice([
-                'The Mission', 'Why should I donate?', 'What we believe in'
+                _('The Mission'), _('Why should I donate?'), _('What we believe in')
             ]),
         }));
 
@@ -58,7 +59,7 @@ export class DonationsPage extends Adw.PreferencesPage {
             wrap: true,
             naturalWrapMode: Gtk.NaturalWrapMode.WORD,
             hexpand: true,
-            label:
+            label: _(
                 'Mobile platforms are dominated by big tech oligarchs, and GNOME Shell itself was not designed for ' +
                 'use on touch devices in everyday life. TouchUp helps improve the Shell\'s usability on touchscreen ' +
                 'devices and makes it a viable, free alternative: tablet users are no longer forced to sacrifice ' +
@@ -67,6 +68,7 @@ export class DonationsPage extends Adw.PreferencesPage {
                 'gives them another option than profit-driven ecosystems. Every contribution – be it code, monetary, ' +
                 'suggestions or feedback – helps keep open software such as TouchUp competitive and accessible.\n\n' +
                 'Thank you for making a difference! ❤️'
+            ),
         }));
 
         return box;
@@ -92,14 +94,14 @@ export class DonationsPage extends Adw.PreferencesPage {
             if (p.recommended) {
                 card.add_css_class('donations-page__donation-option--recommended');
                 card.append(new Gtk.Label({
-                    label: '★ recommended',
+                    label: _('★ recommended'),
                     halign: Gtk.Align.CENTER,
                     cssClasses: ['donations-page__donation-option__badge'],
                 }));
             }
 
             card.append(new Gtk.Label({
-                label: p.description,
+                label: _(p.description),
                 cssClasses: ['body'],
                 wrapMode: Pango.WrapMode.WORD_CHAR,
                 wrap: true,
@@ -108,7 +110,7 @@ export class DonationsPage extends Adw.PreferencesPage {
                 vexpand: true,
             }));
 
-            const btn = new Gtk.Button({ label: `Use ${p.name}`, halign: Gtk.Align.CENTER });
+            const btn = new Gtk.Button({ label: _('Use %s').replace('%s', p.name), halign: Gtk.Align.CENTER });
             btn.connect('clicked', () => Gio.AppInfo.launch_default_for_uri(p.url, null));
             card.append(btn);
 
@@ -127,9 +129,9 @@ export class DonationsPage extends Adw.PreferencesPage {
                 marginBottom: 10,
                 orientation: Gtk.Orientation.HORIZONTAL,
             });
-            card.append(new Gtk.Label({ label: r.title }));
+            card.append(new Gtk.Label({ label: _(r.title) }));
             card.append(new Gtk.Separator({ hexpand: true, cssClasses: ['spacer'] }));
-            const btn = new Gtk.Button({ label: r.buttonLabel });
+            const btn = new Gtk.Button({ label: _(r.buttonLabel) });
             btn.connect('clicked', () => Gio.AppInfo.launch_default_for_uri(r.url, null));
             card.append(btn);
             res.push(card);

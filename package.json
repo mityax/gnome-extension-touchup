@@ -24,7 +24,8 @@
     "lint:tsc": "tsc --noEmit",
     "lint:shexli": "npm run build:release &>/dev/null && shexli $(pwd)/dist/output",
     "tests": "npm run build && tests/run.sh",
-    "tests:editor": "npm run build && tests/run.sh editor"
+    "tests:editor": "npm run build && tests/run.sh editor",
+    "i18n:pot": "find src -name '*.ts' | sort | xargs xgettext --from-code=UTF-8 --language=JavaScript --keyword=_ --keyword=N_ --package-name=touchup --output=po/touchup.pot"
   },
   "devDependencies": {
     "@girs/cogl-18": "^18.0.0-4.0.0-rc.3",
