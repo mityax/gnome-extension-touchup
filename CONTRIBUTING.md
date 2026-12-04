@@ -318,7 +318,7 @@ You can read more about how TouchUp's test suite works in its [readme](tests).
  - **Don't** submit lengthy, fully AI-written issues or pull request 
    descriptions
  - **Do** always indicate AI usage clearly
- - Using AI for analysis purposes is okay with me, albeit not recommended
+ - Using AI for analysis purposes is okay with me, albeit not encouraged
 
 Any contribution not complying with these rules may just be ignored or 
 closed without further notice.
@@ -333,7 +333,7 @@ is not resilient to upstream changes, or well-maintainable.
 
 Reviewing pull requests for a project like this one entails spending a lot of 
 time thinking about the impact of each specific change. I happily spend this 
-time on manually crafted code, which someone has put their thought into; 
+time on manually crafted code, which a person has put their thought into; 
 however, rapidly produced AI code, into which nobody has put real thought, does
 not qualify. Reviewing, refactoring, and testing such code often means I take 
 on even more mental load than I would by just developing the feature in 
