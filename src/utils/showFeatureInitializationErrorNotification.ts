@@ -10,6 +10,7 @@ import {MessageDialogContent} from "resource:///org/gnome/shell/ui/dialog.js";
 import * as Widgets from "./ui/widgets";
 import TouchUpExtension from "../extension";
 import {NotificationService} from "../services/notificationService";
+import {_} from "./i18n";
 
 
 export function showFeatureInitializationFailedNotification(featureName: string, error: any) {
@@ -18,17 +19,19 @@ export function showFeatureInitializationFailedNotification(featureName: string,
     if (!notificationService) return;
 
     // Show an error notification:
-    let body = `An error occurred while initializing the feature "${featureName}". This is likely due to a ` +
-        `(partially) incompatible environment, for example a modified version of GNOME Shell such as in Ubuntu. ` +
-        `The feature has been disabled for now – unaffected features might continue working.`;
-    DEBUG: body = body.replaceAll('The feature has been disabled for now', 'The feature has not been disabled, since this is a debug build');
+    let body = _('An error occurred while initializing the feature "%s". This is likely due to a ' +
+        '(partially) incompatible environment, for example a modified version of GNOME Shell such as in Ubuntu. ' +
+        'The feature has been disabled for now – unaffected features might continue working.').replace('%s', featureName);
+    DEBUG: body = _('An error occurred while initializing the feature "%s". This is likely due to a ' +
+        '(partially) incompatible environment, for example a modified version of GNOME Shell such as in Ubuntu. ' +
+        'The feature has not been disabled, since this is a debug build – unaffected features might continue working.').replace('%s', featureName);
     const notification = notificationService.create({
-        title: 'Couldn\'t initialize feature',
+        title: _('Couldn\'t initialize feature'),
         body,
     });
     notification.connect('activated', showDetails);
-    notification.addAction('See details', showDetails);
-    notification.addAction('Report issue', reportIssue);
+    notification.addAction(_('See details'), showDetails);
+    notification.addAction(_('Report issue'), reportIssue);
     notificationService.show(notification);
 
     // Prepare details for error report:
@@ -54,8 +57,8 @@ export function showFeatureInitializationFailedNotification(featureName: string,
         const d = new ModalDialog({destroyOnClose: true});
 
         const content = new MessageDialogContent({
-            title: 'Error during TouchUp initialization',
-            description: `An error occurred during initializing the \"${featureName}\" feature`,
+            title: _('Error during TouchUp initialization'),
+            description: _('An error occurred during initializing the "%s" feature').replace('%s', featureName),
         });
         content.add_child(new Widgets.ScrollView({
             height: 0.45 * global.screenHeight,
@@ -79,7 +82,7 @@ export function showFeatureInitializationFailedNotification(featureName: string,
         d.contentLayout.add_child(content);
 
         d.addButton({
-            label: 'Report this information',
+            label: _('Report this information'),
             action: () => {
                 reportIssue();
                 d.close();
@@ -87,7 +90,7 @@ export function showFeatureInitializationFailedNotification(featureName: string,
             default: true,
         });
         d.addButton({
-            label: 'Close',
+            label: _('Close'),
             action: () => d.close(),
         });
         d.open();
