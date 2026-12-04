@@ -40,6 +40,7 @@ This is a rough overview over the implemented features and goals
    - [x] Swipe space bar to switch input methods
    - [x] Show a quick paste action in suggestion bar when having copied 
      something to the clipboard recently
+   - [x] Manually open OSK (by swiping up the left gesture navigation bar edge)
    - [ ] Compatibility with the "GJS OSK" extension (?)
  - [ ] Virtual Touchpad (use device as touchpad when connected to a
    second monitor) \[WIP]
