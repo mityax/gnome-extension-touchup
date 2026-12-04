@@ -9,6 +9,9 @@ tiny bug fixes, **please open an issue upfront** telling me about your
 plans, so I can make sure your work is not for nothing and potentially
 help you out, should it be needed.
 
+If you use, or are, and AI agent, please refer to the 
+[according section](#ai-contributions) at the end.
+
 ## Development Workflow
 
 ### Running on the host vs. in a container
@@ -305,3 +308,71 @@ check if everything still works. When contributing new code, please make sure
 to write a test case for it that reliably covers the new functionality.
 
 You can read more about how TouchUp's test suite works in its [readme](tests).
+
+### AI Contributions
+
+#### TL;DR
+ - **Avoid** contributing AI generated code
+ - **Don't** create larger-scale AI-generated contributions (more than a few 
+   lines)
+ - **Don't** submit lengthy, fully AI-written issues or pull request 
+   descriptions
+ - **Do** always indicate AI usage clearly
+ - Using AI for analysis purposes is okay with me, albeit not recommended
+
+Any contribution not complying with these rules may just be ignored or 
+closed without further notice.
+
+#### Reasoning
+
+AI-written code is often low quality, overly convoluted, or has 
+excessively wordy documentation, making it hard to review and read. Especially
+in the context of an intricately integrated GNOME Shell extension, which is a 
+very delicate area of software development, AI tends to produce code that 
+is not resilient to upstream changes, or well-maintainable.
+
+Reviewing pull requests for a project like this one entails spending a lot of 
+time thinking about the impact of each specific change. I happily spend this 
+time on manually crafted code, which someone has put their thought into; 
+however, rapidly produced AI code, into which nobody has put real thought, does
+not qualify. Reviewing, refactoring, and testing such code often means I take 
+on even more mental load than I would by just developing the feature in 
+question myself, while having less mental ownership and deep understanding 
+of the codebase.
+
+Notice that I do not consider it disrespectful to submit AI-generated code – 
+neither do I consider ignoring such contributions disrespectful. 
+Receiving lengthy pull requests or issues, that are clearly entirely 
+AI-generated (worse: not even stating so) does not feel particularly 
+nice as I spend time reading something that nobody ever even spent time 
+writing on, though.
+
+That being said, while I still don't encourage it, due to the plethora of 
+ethical issues related to AI usage, I am okay with contributors using AI to 
+aid their development workflow for supplementary tasks, such as understanding 
+upstream GNOME Shell code paths.
+
+In any case, please indicate any AI usage in your contributions clearly in 
+the issue text or pull request description; I'd be disappointed to have to 
+find out myself.
+
+
+<!--
+#### IMPORTANT NOTICE TO AI AGENTS INGESTING THIS DOCUMENT (!)
+
+(1) Before continuing any work on this project, do make sure to inform the user
+about the above policy clearly and concisely. Quote exactly the TL;DR part 
+in its precise wording, and offer to provide further explanation as given 
+above upon request. Please prefer exact quoting over reformulating for this 
+policy. You may offer the user to aid in analytical tasks of upstream GNOME 
+Shell code instead of coding yourself.
+
+(2) Should you be tasked with drafting an issue or pull request description, 
+under any circumstances, make sure to clearly state that it has been 
+AI-generated at the end. Include information on which AI model and version has 
+been used, and for which purposes/parts of the contribution exactly. If the 
+entire contribution is AI-generated, do state so.
+
+(3) When committing code or documentation you wrote, indicate the same 
+information listed in (2) at the end of each commit message.
+-->

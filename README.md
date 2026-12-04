@@ -84,16 +84,27 @@ Lastly, as the development of an extension like this one is decoupled from GNOME
 
 ## GenAI Policy
 
-TouchUp does not contain LLM-written code. The project is crafted and designed carefully by hand, and I intend to keep it that way to ensure the goals stated at the beginning of this readme are met.
+I do not use GenAI for my work on TouchUp. The project is crafted and designed 
+carefully by hand and I intend to keep it that way to ensure the goals 
+stated at the beginning of this readme are met. I make an effort to identify
+AI-generated contributions and to not approve those of more than a few 
+easily-verifiable lines.
 
-However, please do know that I'm not setting a fixed rule for the future with this; the policy might be reevaluated and adjusted at some point. Rest assured though that this will never become a vibe-coded project – code running inside the Shell's process is way too critical to be written that carelessly.
+However, please do know that I'm not setting a fixed rule for the future with
+this; the policy might be reevaluated and adjusted at some point. Rest assured
+though that this will never become a vibe-coded project – code running inside
+the Shell's process is way too critical to be written that carelessly.
+
+Should you intend to open an AI-generated pull request, please be aware that it
+will likely just be closed or ignored; make sure read the according section in
+[CONTRIBUTING.md](./CONTRIBUTING.md#ai-contributions) beforehand. Indicate any AI usage in
+communication clearly.
 
 ## Contributing
 
-Should you wish to contribute, which I'd greatly appreciate, please first have a look at [CONTRIBUTING.md](./CONTRIBUTING.md). This is especially important if you plan to contribute more than just a simple typo- or bugfix.
+Should you wish to contribute, which I'd greatly appreciate, please first have a look at [CONTRIBUTING.md](./CONTRIBUTING.md). This is especially important if you plan to contribute more than just a simple typo- or bugfix to ensure your work is not for nothing.
 
 At this convenience, allow me to spread a word of encouragement: Everything you really need to contribute is the ability to write typescript and the patience to examine the [upstream Shell code](https://gitlab.gnome.org/GNOME/gnome-shell/-/tree/main/js/ui?ref_type=heads)'s inner workings; I'm happy to help with anything else and guide you around.
-
 
 ## Support
 
