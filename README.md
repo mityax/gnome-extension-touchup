@@ -42,6 +42,7 @@ This is a rough overview over the implemented features and goals
      something to the clipboard recently
    - [x] Manually open OSK (by swiping up the left gesture navigation bar edge)
    - [ ] Compatibility with the "GJS OSK" extension (?)
+   - [x] Fix the jumping OSK size due to unstable typing suggestion bar height ([#7849](https://gitlab.gnome.org/GNOME/gnome-shell/-/work_items/7849), [#8255](https://gitlab.gnome.org/GNOME/gnome-shell/-/work_items/8255))
  - [ ] Virtual Touchpad (use device as touchpad when connected to a
    second monitor) \[WIP]
  - [x] Floating temporary screen rotation button when auto-rotation
