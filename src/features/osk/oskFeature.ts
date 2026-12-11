@@ -8,6 +8,7 @@ import {OSKKeyPopupFeature} from "$src/features/osk/_oskKeyPopupsFeature";
 import {OSKGesturesFeature} from "$src/features/osk/_oskGesturesFeature";
 import {OSKQuickPasteAction} from "$src/features/osk/_oskQuickPasteActionFeature";
 import {OskSpaceBarIMESwitchingFeature} from "$src/features/osk/_oskSpaceBarIMESwitchingFeature";
+import {OskSuggestionsHeightFix} from "$src/features/osk/_oskSuggestionsHeightFix";
 
 
 export class OskFeature extends ExtensionFeature {
@@ -35,6 +36,12 @@ export class OskFeature extends ExtensionFeature {
             setting: settings.osk.spaceBarIMESwitching.enabled,
         })
 
+        await this.defineSubFeature({
+            name: 'osk-suggestions-height-fix',
+            create: (pm) => new OskSuggestionsHeightFix(pm, Main.keyboard._keyboard),
+            setting: settings.osk.suggestionsHeightFix.enabled,
+        })
+
         // When the keyboard is replaced/a new keyboard is created, notify all sub-features:
         const self = this;
         this.pm.appendToMethod(Keyboard.Keyboard.prototype, '_init', function(this: Keyboard.Keyboard) {
@@ -42,6 +49,7 @@ export class OskFeature extends ExtensionFeature {
             self.getSubFeature(OSKGesturesFeature)?.onNewKeyboard(this);
             self.getSubFeature(OSKQuickPasteAction)?.onNewKeyboard(this);
             self.getSubFeature(OskSpaceBarIMESwitchingFeature)?.onNewKeyboard(this);
+            self.getSubFeature(OskSuggestionsHeightFix)?.onNewKeyboard(this);
         });
     }
 

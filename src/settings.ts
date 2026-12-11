@@ -179,6 +179,13 @@ export const settings = {
              * How to indicate the IMEs/languages in the space bar:
              */
             indicatorMode: new EnumSetting<'all' | 'current' | 'none'>('osk-space-bar-ime-switching-indicator-mode', 'current')
+        },
+
+        suggestionsHeightFix: {
+            /**
+             * Whether to enable fixing the jumping keyboard height caused by unstable typing suggestions bar height.
+             */
+            enabled: new BoolSetting('osk-suggestions-height-fix', true),
         }
     },
 
