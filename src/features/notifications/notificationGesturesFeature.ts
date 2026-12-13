@@ -16,7 +16,13 @@ import * as Widgets from "$src/utils/ui/widgets";
 import ExtensionFeature from "$src/core/extensionFeature";
 import {GestureRecognizer, GestureState} from "$src/utils/gestures/gestureRecognizer";
 import {SmoothFollower, SmoothFollowerLane} from "$src/utils/gestures/smoothFollower";
+import {TouchpadSwipeGesture, TouchpadSwipeGestureState} from "$src/utils/gestures/touchpadSwipeGesture";
 import Ref = Widgets.Ref;
+import {logger} from "$src/core/logging";
+
+
+const TOUCHPAD_MOTION_FACTOR = 5;      // factor by which touchpad motion is multiplied to convert to notification displacement on screen
+const TOUCHPAD_MIN_SWIPE_LENGTH = 10;  // minimum swipe distance in touchpad coordinates for gesture to complete
 
 
 export class NotificationGesturesFeature extends ExtensionFeature {
@@ -121,11 +127,16 @@ export class NotificationGesturesFeature extends ExtensionFeature {
                 },
                 onScrollScrollView: (deltaY) => this.scrollNotificationList(deltaY),
                 onEaseBackPosition: () => {
-                    gestureHelper.easeBackPositionOf(horizontalMoveActor!);
-                    horizontalMoveActor!.ease({
-                        opacity: 255,
-                        duration: 200,
-                    })
+                    if (horizontalMoveActor !== null) {
+                        gestureHelper.easeBackPositionOf(horizontalMoveActor!);
+                        horizontalMoveActor!.ease({
+                            opacity: 255,
+                            duration: 200,
+                        })
+                    }
+                    if (message.translationY !== 0) {
+                        gestureHelper.easeBackPositionOf(message);
+                    }
                 },
                 onActivate: () => {
                     // @ts-ignore
@@ -192,8 +203,8 @@ export class NotificationGesturesFeature extends ExtensionFeature {
 
 
 /**
- * A helper to handle the abstractable parts of notification gestures, i.e. connecting to raw events of
- * an arbitrary [Clutter.Actor] and translating them into actor position translations (move to follow the
+ * A helper to handle the abstractable parts of notification gestures, i.e. connecting to events of an
+ * arbitrary [Clutter.Actor] and translating them into actor position translations (move to follow the
  * users' finger) and, upon gesture finishing, user intents (activate, close, expand, collapse, ...)
  */
 class SwipeGesturesHelper {
@@ -209,10 +220,11 @@ class SwipeGesturesHelper {
     private readonly onCollapse?: () => SwipeGesturesHelperCallbackFinishedResult;
     private readonly onEaseBackPosition?: () => void;
 
-    private readonly actor: Ref<St.Widget>;
+    private readonly actor: St.Widget;
     private readonly scrollView?: St.ScrollView;
     private readonly gesture: Clutter.PanGesture;
     readonly recognizer: GestureRecognizer;
+    private touchpadGesture: TouchpadSwipeGesture;
     private readonly smoothFollower: SmoothFollower<[SmoothFollowerLane]>;
     private signalIds: number[];
 
@@ -239,7 +251,7 @@ class SwipeGesturesHelper {
         onCollapse?: () => SwipeGesturesHelperCallbackFinishedResult,
         onEaseBackPosition?: () => void,
     }) {
-        this.actor = new Ref(props.actor);
+        this.actor = props.actor;
         this.scrollView = props.scrollView;
 
         this.onMoveHorizontally = props.onMoveHorizontally;
@@ -262,19 +274,15 @@ class SwipeGesturesHelper {
         // Track and recognize touch events:
         this.recognizer = new GestureRecognizer({
             onGestureStarted: () => {
-                this.smoothFollower.start(lane => {
-                    lane.currentValue = 0;
-                });
+                this._onGestureStarted();
             },
             onGestureProgress: state => this._onGestureProgress(state),
             onGestureEnded: state => {
-                this.smoothFollower.stop();
-
-                state.hasGestureBeenCanceled
-                    ? this.onEaseBackPosition?.()
-                    : this._executeFinishedGesture();
-
-                this.isScrollGesture = false;
+                this._onGestureEnded(
+                    state.hasGestureBeenCanceled,
+                    state.lastMotionDirection?.direction ?? null,
+                    this.recognizer.currentState.totalMotionDelta.x,
+                );
             },
         });
 
@@ -282,6 +290,26 @@ class SwipeGesturesHelper {
             maxNPoints: 1,
         });
         props.actor.add_action(this.gesture);
+
+        this.touchpadGesture = new TouchpadSwipeGesture(props.actor);
+        this.touchpadGesture.connect('begin', (_) => {
+            this._onGestureStarted();
+        })
+        this.touchpadGesture.connect('update', (state) => {
+            this._onGestureProgress(state);
+        })
+        this.touchpadGesture.connect('end', (state) => {
+            try {
+              const delta = state.axis === 'horizontal' ? state.totalDeltaX : state.totalDeltaY;
+              const direction = state.axis === 'horizontal'
+                  ? state.totalDeltaX < 0 ? 'right' : 'left'
+                  : state.totalDeltaY < 0 ? 'down' : 'up';
+              this._onGestureEnded(state.state === 'canceled', direction, -delta);
+            } catch (e) {
+                logger.error(e);
+            }
+        })
+
 
         // Ensure the notification remains its "active" background color while dragged.
         //
@@ -302,43 +330,67 @@ class SwipeGesturesHelper {
         ];
     }
 
-    private _onGestureProgress(state: GestureState) {
-        if (state.firstMotionDirection?.axis === 'horizontal') {
+    private _onGestureEnded(canceled: boolean, direction: 'left' | 'right' | 'up' | 'down' | null, totalMotionDeltaX: number) {
+        this.smoothFollower.stop();
+
+        if (canceled) {
+            this.onEaseBackPosition?.();
+        } else {
+            this._executeFinishedGesture(direction, totalMotionDeltaX);
+        }
+
+        this.isScrollGesture = false;
+    }
+
+    private _onGestureStarted() {
+        this.smoothFollower.start(lane => {
+            lane.currentValue = 0;
+        });
+    }
+
+    private _onGestureProgress(state: GestureState | TouchpadSwipeGestureState) {
+        const axis = state instanceof GestureState ? state.firstMotionDirection?.axis : state.axis;
+        const totalDelta = state instanceof GestureState
+            ? (axis === 'horizontal' ? state.totalMotionDelta.x : state.totalMotionDelta.y)
+            : (axis === 'horizontal' ? -state.totalDeltaX : -state.totalDeltaY) * TOUCHPAD_MOTION_FACTOR;
+        const delta = state instanceof GestureState
+            ? (axis === 'horizontal' ? state.currentMotionDelta.x : state.currentMotionDelta.y)
+            : (axis === 'horizontal' ? -state.deltaX : -state.deltaY) * TOUCHPAD_MOTION_FACTOR;
+
+        if (axis === 'horizontal') {
             this.smoothFollower.update(lane => {
-                lane.target = state.totalMotionDelta.x;
+                lane.target = totalDelta;
             });
-        } else if (state.firstMotionDirection?.axis == 'vertical') {
+        } else if (axis == 'vertical') {
             // Scroll the message list, if possible:
-            const dy = state.currentMotionDelta.y;
-            if (!state.startsWithHold && this.canScrollScrollView(dy > 0 ? 'up' : 'down')) {
-                this.onScrollScrollView?.(dy);
-                if (state.hasMovement) {
+            if (!(state instanceof GestureState && !state.startsWithHold) && this.canScrollScrollView(delta > 0 ? 'up' : 'down')) {
+                this.onScrollScrollView?.(delta);
+                if (!(state instanceof GestureState && !state.hasMovement)) {
                     this.isScrollGesture = true;
                 }
             } else {
-                this.onMoveVertically?.(state.totalMotionDelta.y)
+                this.onMoveVertically?.(totalDelta)
             }
         }
     }
 
     destroy() {
-        this.actor.applyAndDispose(actor => {
-            this.signalIds.forEach((id) => actor.disconnect(id));
-            actor.remove_action(this.gesture);
-            actor.remove_style_class_name("touchup-notification--touched");
-        })
+        this.actor.remove_action(this.gesture);
+        this.actor.remove_style_class_name("touchup-notification--touched");
+        this.signalIds.forEach((id) => this.actor.disconnect(id));
+
+        this.touchpadGesture.destroy();
     }
 
-    private _executeFinishedGesture() {
+    private _executeFinishedGesture(direction: 'up' | 'down' | 'left' | 'right' | null, totalMotionDeltaX: number) {
         let defaultShouldEaseBack = false;
         let res: SwipeGesturesHelperCallbackFinishedResult = undefined;
 
         if (this.recognizer.currentState.isTap) {
             res = this.onActivate?.();
         } else {
-            const lastMotion = this.recognizer.currentState.lastMotionDirection;
-            if (lastMotion != null) {
-                switch (lastMotion.direction) {
+            if (direction != null) {
+                switch (direction) {
                     case 'up':
                         if (this.isScrollGesture)
                             break;
@@ -352,9 +404,9 @@ class SwipeGesturesHelper {
                         defaultShouldEaseBack = true;
                         break;
                     default:
-                        if (lastMotion.direction == 'right' && this.recognizer.currentState.totalMotionDelta.x > 0 ||
-                            lastMotion.direction == 'left' && this.recognizer.currentState.totalMotionDelta.x < 0) {
-                            res = this.onClose?.(lastMotion.direction);
+                        if (direction == 'right' && totalMotionDeltaX > 0 ||
+                            direction == 'left' && totalMotionDeltaX < 0) {
+                            res = this.onClose?.(direction);
                         } else {
                             defaultShouldEaseBack = true;
                         }
@@ -382,7 +434,7 @@ class SwipeGesturesHelper {
     }
 
     private _defaultOnEaseBackPosition() {
-        this.easeBackPositionOf(this.actor.current!);
+        this.easeBackPositionOf(this.actor);
     }
 
     public easeBackPositionOf(actor: Clutter.Actor) {
@@ -393,6 +445,10 @@ class SwipeGesturesHelper {
             mode: Clutter.AnimationMode.EASE_OUT_BACK,
         });
     }
+
+    private _onTouchpadScrollEvent(event: Clutter.Event) {
+
+    }
 }
 
 type SwipeGesturesHelperCallbackFinishedResult = {
@@ -402,4 +458,3 @@ type SwipeGesturesHelperCallbackFinishedResult = {
      */
     easeBackPosition?: boolean
 } | void;
-

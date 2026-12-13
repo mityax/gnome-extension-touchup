@@ -30,7 +30,7 @@ This is a rough overview over the implemented features and goals
        show panel and navigation bar)
  - [x] Touch gestures for GNOME Shell notifications
    - [x] Touchscreen swipe gesture
-   - [ ] Touchpad two-finger gestures
+   - [x] Touchpad two-finger gestures
  - [ ] Add "copy"/"open" button in notifications for elements like 2FA
        codes or links
  - [x] Onscreen Keyboard (OSK)
