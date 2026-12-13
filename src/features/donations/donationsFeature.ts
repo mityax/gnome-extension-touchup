@@ -12,6 +12,7 @@ import {css} from "$src/utils/ui/css";
 import showToast from "$src/utils/ui/toast";
 import {NotificationService} from "$src/services/notificationService";
 import {logger} from "$src/core/logging";
+import {_, N_} from "$src/utils/i18n";
 
 
 type InstallationData = {
@@ -74,18 +75,18 @@ export class DonationsFeature extends ExtensionFeature {
         const n = randomChoice(NOTIFICATION_VARIANTS);
 
         const notification = notificationService.create({
-            title: n.title,
-            body: n.body,
+            title: _(n.title),
+            body: _(n.body),
             gicon: new AssetIcon('positive-feedback-symbolic'),
             urgency: MessageTray.Urgency.NORMAL,
         });
         // @ts-ignore: type hint for signal `activated` missing in girs
         this.pm.connectTo(notification, 'activated', () => this.openDonationPage());  // notice: pm is only used to make shexli happy, disconnect is not needed (notification source, and thus notification, are destroyed upon disabling)
-        notification.addAction("Learn more", () => this.openDonationPage());
-        notification.addAction("Not now", async () => {
-            showToast("No problem – you'll receive a notification in a few months again!", [
+        notification.addAction(_("Learn more"), () => this.openDonationPage());
+        notification.addAction(_("Not now"), async () => {
+            showToast(_("No problem – you'll receive a notification in a few months again!"), [
                 new Widgets.Button({
-                    label: 'Never ask again',
+                    label: _('Never ask again'),
                     styleClass: 'button',
                     onClicked: async () => await this._writeInstallationData({
                         ...(data ?? await this._readInstallationData()),
@@ -141,48 +142,48 @@ export class DonationsFeature extends ExtensionFeature {
 
 const NOTIFICATION_VARIANTS = [
     {
-        "title": "Is TouchUp helpful for you? 🌟",
-        "body": "Support its development by making a donation. Every contribution helps! 💖"
+        "title": N_("Is TouchUp helpful for you? 🌟"),
+        "body": N_("Support its development by making a donation. Every contribution helps! 💖")
     },
     {
-        "title": "Thank you for using TouchUp! ❤️",
-        "body": "If you find it useful, consider supporting the project with a donation. Click to learn more."
+        "title": N_("Thank you for using TouchUp! ❤️"),
+        "body": N_("If you find it useful, consider supporting the project with a donation. Click to learn more.")
     },
     {
-        "title": "Help Keep TouchUp Going 🤝",
-        "body": "Donations help cover development time and maintenance. Every little bit helps! ❤️"
+        "title": N_("Help Keep TouchUp Going 🤝"),
+        "body": N_("Donations help cover development time and maintenance. Every little bit helps! ❤️")
     },
     {
-        "title": "Consider Supporting TouchUp 🤝",
-        "body": "We rely on your generosity to keep improving. Click here to donate. ❤️"
+        "title": N_("Consider Supporting TouchUp 🤝"),
+        "body": N_("We rely on your generosity to keep improving. Click here to donate. ❤️")
     },
     {
-        "title": "Keep Us Coding! 💻",
-        "body": "Your generosity powers innovation and independence. Make a donation today to support TouchUp! ❤️"
+        "title": N_("Keep Us Coding! 💻"),
+        "body": N_("Your generosity powers innovation and independence. Make a donation today to support TouchUp! ❤️")
     },
     {
-        "title": "Support Open Source ❤️",
-        "body": "Your donations keep open-source projects like TouchUp alive. Help us grow! 🌟"
+        "title": N_("Support Open Source ❤️"),
+        "body": N_("Your donations keep open-source projects like TouchUp alive. Help us grow! 🌟")
     },
     {
-        "title": "Make a Difference 🌍",
-        "body": "Your support fuels this project. Donate today to keep TouchUp going strong! 💪"
+        "title": N_("Make a Difference 🌍"),
+        "body": N_("Your support fuels this project. Donate today to keep TouchUp going strong! 💪")
     },
     {
-        "title": "Empower Open Platforms ✊",
-        "body": "TouchUp makes GNOME more useful on tablets – and helps it challenge corporate giants. Your donation strengthens the fight for open software! 🌍"
+        "title": N_("Empower Open Platforms ✊"),
+        "body": N_("TouchUp makes GNOME more useful on tablets – and helps it challenge corporate giants. Your donation strengthens the fight for open software! 🌍")
     },
     {
-        "title": "Open Source Needs You! 🛠️",
-        "body": "Big Tech monopolies dominate mobile OSes — but you and TouchUp can help making GNOME an independent alternative. Donate today!"
+        "title": N_("Open Source Needs You! 🛠️"),
+        "body": N_("Big Tech monopolies dominate mobile OSes — but you and TouchUp can help making GNOME an independent alternative. Donate today!")
     },
     {
-        "title": "We have big plans for TouchUp... ",
-        "body": "... and you can help making it happen! Take a look at what's coming, leave us some new ideas or make us faster with a small donation! 😄",
+        "title": N_("We have big plans for TouchUp... "),
+        "body": N_("... and you can help making it happen! Take a look at what's coming, leave us some new ideas or make us faster with a small donation! 😄"),
     },
     {
-        "title": "TouchUp has a long bucket list! 🪣",
-        "body": "Curios what else is coming? Have a look at the planned features and help us realize them with a small donation ❤️"
+        "title": N_("TouchUp has a long bucket list! 🪣"),
+        "body": N_("Curios what else is coming? Have a look at the planned features and help us realize them with a small donation ❤️")
     }
 ];
 

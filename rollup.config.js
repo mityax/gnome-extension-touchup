@@ -10,6 +10,7 @@ import sassWriter from "./tools/rollup_plugins/rollup_plugin_sass_writer.js";
 import gsettingsSchemaPlugin from "./tools/rollup_plugins/rollup_plugin_generate_settings_schema.js";
 import validateGSchemas from "./tools/rollup_plugins/rollup_plugin_compile_gschemas.js";
 import compileGResources from "./tools/rollup_plugins/rollup_plugin_compile_gresources.js";
+import compileTranslations from "./tools/rollup_plugins/rollup_plugin_compile_translations.js";
 import disallowImportsPlugin from "./tools/rollup_plugins/rollup_plugin_disallow_imports.js";
 import createZip from "./tools/rollup_plugins/rollup_plugin_create_zip.js";
 import reloadSSENotifier from "./tools/rollup_plugins/rollup_plugin_reload_sse_notifier.js";
@@ -188,6 +189,12 @@ export default {
                 src: 'LICENSE.md',
                 dest: outDir,
             }],
+        }),
+
+        // Compile translations:
+        compileTranslations({
+            poDir: 'po',
+            domain: metadata['gettext-domain'],
         }),
 
         createZip({

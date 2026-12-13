@@ -1,0 +1,816 @@
+# Polish translation for TouchUp GNOME Shell extension.
+# Copyright (C) 2026 TouchUp contributors
+# This file is distributed under the same license as the touchup package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: touchup\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-02 13:02+0000\n"
+"PO-Revision-Date: 2026-12-02 13:05+0000\n"
+"Last-Translator: Kamil <dragonk@users.noreply.github.com>\n"
+"Language-Team: Polish\n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: src/config.ts:25
+msgid ""
+"Most payment methods, one-time or recurring donations, no sign up required."
+msgstr ""
+"Większość metod płatności, darowizny jednorazowe lub cykliczne, bez "
+"rejestracji."
+
+#: src/config.ts:31
+msgid "Donate by card, no sign up required."
+msgstr "Wesprzyj kartą, bez rejestracji."
+
+#: src/config.ts:37
+msgid "Create an Issue on GitHub"
+msgstr "Zgłoś problem na GitHubie"
+
+#: src/config.ts:39
+msgid "Create Issue"
+msgstr "Zgłoś problem"
+
+#: src/config.ts:42
+msgid "Leave a Review on GNOME Extensions"
+msgstr "Wystaw opinię w GNOME Extensions"
+
+#: src/config.ts:44
+msgid "Leave Review"
+msgstr "Wystaw opinię"
+
+#: src/features/donations/donationsFeature.ts:85
+msgid "Learn more"
+msgstr "Dowiedz się więcej"
+
+#: src/features/donations/donationsFeature.ts:86
+msgid "Not now"
+msgstr "Nie teraz"
+
+#: src/features/donations/donationsFeature.ts:87
+msgid "No problem – you'll receive a notification in a few months again!"
+msgstr "Żaden problem – przypomnimy ponownie za kilka miesięcy!"
+
+#: src/features/donations/donationsFeature.ts:89
+msgid "Never ask again"
+msgstr "Nie pytaj więcej"
+
+#: src/features/donations/donationsFeature.ts:145
+msgid "Is TouchUp helpful for you? 🌟"
+msgstr "Czy TouchUp jest dla Ciebie pomocny? 🌟"
+
+#: src/features/donations/donationsFeature.ts:146
+msgid ""
+"Support its development by making a donation. Every contribution helps! 💖"
+msgstr ""
+"Wesprzyj rozwój rozszerzenia darowizną. Każde wsparcie ma znaczenie! 💖"
+
+#: src/features/donations/donationsFeature.ts:149
+msgid "Thank you for using TouchUp! ❤️"
+msgstr "Dziękujemy za korzystanie z TouchUp! ❤️"
+
+#: src/features/donations/donationsFeature.ts:150
+msgid ""
+"If you find it useful, consider supporting the project with a donation. "
+"Click to learn more."
+msgstr ""
+"Jeśli rozszerzenie jest dla Ciebie przydatne, rozważ wsparcie projektu "
+"darowizną. Kliknij, aby dowiedzieć się więcej."
+
+#: src/features/donations/donationsFeature.ts:153
+msgid "Help Keep TouchUp Going 🤝"
+msgstr "Pomóż utrzymać rozwój TouchUp 🤝"
+
+#: src/features/donations/donationsFeature.ts:154
+msgid ""
+"Donations help cover development time and maintenance. Every little bit "
+"helps! ❤️"
+msgstr ""
+"Darowizny pomagają pokryć czas poświęcony na rozwój i utrzymanie projektu. "
+"Każda drobna kwota pomaga! ❤️"
+
+#: src/features/donations/donationsFeature.ts:157
+msgid "Consider Supporting TouchUp 🤝"
+msgstr "Rozważ wsparcie TouchUp 🤝"
+
+#: src/features/donations/donationsFeature.ts:158
+msgid "We rely on your generosity to keep improving. Click here to donate. ❤️"
+msgstr ""
+"Dzięki Twojej hojności możemy dalej ulepszać projekt. Kliknij tutaj, aby "
+"przekazać darowiznę. ❤️"
+
+#: src/features/donations/donationsFeature.ts:161
+msgid "Keep Us Coding! 💻"
+msgstr "Pomóż nam dalej kodować! 💻"
+
+#: src/features/donations/donationsFeature.ts:162
+msgid ""
+"Your generosity powers innovation and independence. Make a donation today to "
+"support TouchUp! ❤️"
+msgstr ""
+"Twoja hojność napędza innowacje i niezależność. Przekaż darowiznę już dziś, "
+"aby wesprzeć TouchUp! ❤️"
+
+#: src/features/donations/donationsFeature.ts:165
+msgid "Support Open Source ❤️"
+msgstr "Wesprzyj Open Source ❤️"
+
+#: src/features/donations/donationsFeature.ts:166
+msgid ""
+"Your donations keep open-source projects like TouchUp alive. Help us grow! 🌟"
+msgstr ""
+"Twoje darowizny utrzymują przy życiu otwarte projekty, takie jak TouchUp. "
+"Pomóż nam się rozwijać! 🌟"
+
+#: src/features/donations/donationsFeature.ts:169
+msgid "Make a Difference 🌍"
+msgstr "Zmieniaj świat na lepsze 🌍"
+
+#: src/features/donations/donationsFeature.ts:170
+msgid ""
+"Your support fuels this project. Donate today to keep TouchUp going strong! "
+"💪"
+msgstr ""
+"Twoje wsparcie napędza ten projekt. Przekaż darowiznę już dziś, aby TouchUp "
+"mógł się dalej rozwijać! 💪"
+
+#: src/features/donations/donationsFeature.ts:173
+msgid "Empower Open Platforms ✊"
+msgstr "Wzmacniaj otwarte platformy ✊"
+
+#: src/features/donations/donationsFeature.ts:174
+msgid ""
+"TouchUp makes GNOME more useful on tablets – and helps it challenge "
+"corporate giants. Your donation strengthens the fight for open software! 🌍"
+msgstr ""
+"TouchUp sprawia, że GNOME staje się bardziej użyteczne na tabletach i pomaga "
+"konkurować z gigantami technologicznymi. Twoja darowizna wzmacnia walkę o "
+"otwarte oprogramowanie! 🌍"
+
+#: src/features/donations/donationsFeature.ts:177
+msgid "Open Source Needs You! 🛠️"
+msgstr "Otwarte oprogramowanie Cię potrzebuje! 🛠️"
+
+#: src/features/donations/donationsFeature.ts:178
+msgid ""
+"Big Tech monopolies dominate mobile OSes — but you and TouchUp can help "
+"making GNOME an independent alternative. Donate today!"
+msgstr ""
+"Monopole gigantów technologicznych dominują na urządzeniach mobilnych — ale "
+"Ty i TouchUp możecie pomóc uczynić GNOME niezależną alternatywą. Wesprzyj "
+"nas już dziś!"
+
+#: src/features/donations/donationsFeature.ts:181
+msgid "We have big plans for TouchUp... "
+msgstr "Mamy wielkie plany wobec TouchUp... "
+
+#: src/features/donations/donationsFeature.ts:182
+msgid ""
+"... and you can help making it happen! Take a look at what's coming, leave "
+"us some new ideas or make us faster with a small donation! 😄"
+msgstr ""
+"...i możesz pomóc je zrealizować! Sprawdź, co planujemy, podziel się "
+"nowymi pomysłami lub przyspiesz nasze prace drobną darowizną! 😄"
+
+#: src/features/donations/donationsFeature.ts:185
+msgid "TouchUp has a long bucket list! 🪣"
+msgstr "TouchUp ma długą listę planów! 🪣"
+
+#: src/features/donations/donationsFeature.ts:186
+msgid ""
+"Curios what else is coming? Have a look at the planned features and help us "
+"realize them with a small donation ❤️"
+msgstr ""
+"Ciekawi Cię, co jeszcze powstanie? Zobacz planowane funkcje i pomóż nam je "
+"urzeczywistnić drobną darowizną ❤️"
+
+#: src/features/preferences/pages/donationsPage.ts:20
+msgid "Support"
+msgstr "Wsparcie"
+
+#: src/features/preferences/pages/donationsPage.ts:31
+msgid "Support by Donation"
+msgstr "Wesprzyj darowizną"
+
+#: src/features/preferences/pages/donationsPage.ts:32
+msgid ""
+"Choose a platform below to make a donation – even a dollar a month helps!"
+msgstr ""
+"Wybierz platformę poniżej, aby przekazać darowiznę – nawet niewielkie "
+"miesięczne wsparcie pomaga!"
+
+#: src/features/preferences/pages/donationsPage.ts:38
+msgid "Leave Feedback or Ideas"
+msgstr "Przekaż opinię lub pomysły"
+
+#: src/features/preferences/pages/donationsPage.ts:39
+msgid "Do you like TouchUp? Leave your feedback, rating or ideas!"
+msgstr "Podoba Ci się TouchUp? Zostaw swoją opinię, ocenę lub pomysł!"
+
+#: src/features/preferences/pages/donationsPage.ts:54
+msgid "The Mission"
+msgstr "Nasza misja"
+
+#: src/features/preferences/pages/donationsPage.ts:54
+msgid "Why should I donate?"
+msgstr "Dlaczego warto wesprzeć projekt?"
+
+#: src/features/preferences/pages/donationsPage.ts:54
+msgid "What we believe in"
+msgstr "W co wierzymy"
+
+#: src/features/preferences/pages/donationsPage.ts:63
+msgid ""
+"Mobile platforms are dominated by big tech oligarchs, and GNOME Shell itself "
+"was not designed for use on touch devices in everyday life. TouchUp helps "
+"improve the Shell's usability on touchscreen devices and makes it a viable, "
+"free alternative: tablet users are no longer forced to sacrifice user "
+"experience for freedom, control and privacy.\n"
+"\n"
+"By donating, you’re supporting a project that helps users regain control "
+"over their own devices and gives them another option than profit-driven "
+"ecosystems. Every contribution – be it code, monetary, suggestions or "
+"feedback – helps keep open software such as TouchUp competitive and "
+"accessible.\n"
+"\n"
+"Thank you for making a difference! ❤️"
+msgstr ""
+"Platformy mobilne są zdominowane przez gigantów technologicznych, a sama "
+"powłoka GNOME nie została zaprojektowana z myślą o codziennej obsłudze "
+"dotykowej. TouchUp poprawia wygodę korzystania z GNOME na urządzeniach z "
+"ekranem dotykowym i czyni je realną, wolną alternatywą: użytkownicy tabletów "
+"nie muszą już poświęcać wygody na rzecz wolności, kontroli i prywatności.\n"
+"\n"
+"Przekazując darowiznę, wspierasz projekt, który pomaga odzyskać kontrolę nad "
+"własnym urządzeniem i daje alternatywę wobec ekosystemów nastawionych "
+"wyłącznie na zysk. Każdy wkład – kod, wsparcie finansowe, sugestie czy "
+"opinie – pomaga utrzymać otwarte oprogramowanie takie jak TouchUp "
+"konkurencyjnym i dostępnym dla wszystkich.\n"
+"\n"
+"Dziękujemy, że pomagasz zmieniać to na lepsze! ❤️"
+
+#: src/features/preferences/pages/donationsPage.ts:97
+msgid "★ recommended"
+msgstr "★ polecane"
+
+#: src/features/preferences/pages/donationsPage.ts:113
+#, javascript-format
+msgid "Use %s"
+msgstr "Przejdź do %s"
+
+#: src/features/preferences/pages/gesturesPage.ts:17
+#: src/features/preferences/pages/navigationBarPage.ts:48
+msgid "Gestures"
+msgstr "Gesty"
+
+#: src/features/preferences/pages/gesturesPage.ts:22
+msgid "Notification Gestures"
+msgstr "Gesty powiadomień"
+
+#: src/features/preferences/pages/gesturesPage.ts:23
+msgid ""
+"Notification swipe gestures allow you to expand, collapse or swipe away "
+"notifications using your touch screen."
+msgstr ""
+"Gesty przeciągania powiadomień pozwalają rozwijać, zwijać lub odrzucać "
+"powiadomienia na ekranie dotykowym."
+
+#: src/features/preferences/pages/gesturesPage.ts:27
+msgid "Enable Notification Gestures"
+msgstr "Włącz gesty powiadomień"
+
+#: src/features/preferences/pages/gesturesPage.ts:28
+msgid "Toggle to enable or disable the notification gestures feature"
+msgstr "Włącza lub wyłącza obsługę gestów dla powiadomień"
+
+#: src/features/preferences/pages/gesturesPage.ts:35
+msgid "Panel Menu Gestures"
+msgstr "Gesty menu panelu"
+
+#: src/features/preferences/pages/gesturesPage.ts:36
+msgid ""
+"Smoothly open and close panel menus such as quick settings or notification "
+"tray via swipe gestures."
+msgstr ""
+"Płynnie otwieraj i zamykaj menu górnego panelu, takie jak szybkie ustawienia "
+"czy lista powiadomień, za pomocą gestów przeciągania."
+
+#: src/features/preferences/pages/gesturesPage.ts:40
+msgid "Enable Panel Menu Gestures"
+msgstr "Włącz gesty menu panelu"
+
+#: src/features/preferences/pages/gesturesPage.ts:41
+msgid "Toggle to enable or disable the panel menu gestures feature"
+msgstr "Włącza lub wyłącza obsługę gestów dla menu górnego panelu"
+
+#: src/features/preferences/pages/gesturesPage.ts:49
+msgid "Desktop and Overview Gestures"
+msgstr "Gesty pulpitu i podglądu"
+
+#: src/features/preferences/pages/gesturesPage.ts:50
+msgid ""
+"Fine-tune which gestures you would like to use on desktop background and in "
+"the overview."
+msgstr ""
+"Dostosuj gesty używane na tle pulpitu oraz w widoku podglądu."
+
+#: src/features/preferences/pages/gesturesPage.ts:53
+msgid "Enable Desktop Background Gestures"
+msgstr "Włącz gesty tła pulpitu"
+
+#: src/features/preferences/pages/gesturesPage.ts:54
+msgid "Navigate by single-finger swiping on the desktop background"
+msgstr "Nawiguj przeciągnięciem jednego palca po tle pulpitu"
+
+#: src/features/preferences/pages/gesturesPage.ts:58
+msgid "Enable Overview Background Gestures"
+msgstr "Włącz gesty tła podglądu"
+
+#: src/features/preferences/pages/gesturesPage.ts:59
+msgid "Navigate by single-finger swiping on the overview background"
+msgstr "Nawiguj przeciągnięciem jednego palca po tle podglądu"
+
+#: src/features/preferences/pages/gesturesPage.ts:63
+msgid "Enable Swipe-Up-To-Close Windows"
+msgstr "Włącz zamykanie okien przeciągnięciem w górę"
+
+#: src/features/preferences/pages/gesturesPage.ts:64
+msgid ""
+"Close windows by swiping them up in the overview, long-press and drag to move"
+msgstr ""
+"Zamykaj okna w podglądzie przeciągając je w górę; przytrzymaj i przeciągnij, "
+"aby przenieść"
+
+#: src/features/preferences/pages/gesturesPage.ts:71
+msgid "Double Tap To Sleep"
+msgstr "Dwukrotne stuknięcie, aby uśpić"
+
+#: src/features/preferences/pages/gesturesPage.ts:72
+msgid ""
+"Double tap the lockscreen, panel or desktop background to gently lock and "
+"put your device to sleep."
+msgstr ""
+"Stuknij dwukrotnie ekran blokady, górny panel lub tło pulpitu, aby "
+"zablokować i uśpić urządzenie."
+
+#: src/features/preferences/pages/gesturesPage.ts:76
+msgid "Enable Double Tap To Sleep"
+msgstr "Włącz usypianie dwukrotnym stuknięciem"
+
+#: src/features/preferences/pages/gesturesPage.ts:77
+msgid "Toggle to enable or disable the double tap to sleep feature"
+msgstr "Włącza lub wyłącza funkcję usypiania dwukrotnym stuknięciem"
+
+#: src/features/preferences/pages/gesturesPage.ts:84
+msgid "DashToDock Swipe Up Gesture"
+msgstr "Gest wysuwania DashToDock w górę"
+
+#: src/features/preferences/pages/gesturesPage.ts:85
+msgid ""
+"Slightly swipe up the gesture navigation bar to easily open the dock. This "
+"feature requires the DashToDock extension."
+msgstr ""
+"Lekko przeciągnij w górę pasek nawigacji gestami, aby wygodnie otworzyć dok. "
+"Ta funkcja wymaga rozszerzenia DashToDock."
+
+#: src/features/preferences/pages/gesturesPage.ts:89
+msgid "Enable DashToDock Swipe Up Gesture"
+msgstr "Włącz gest wysuwania DashToDock"
+
+#: src/features/preferences/pages/gesturesPage.ts:90
+msgid "Toggle to enable or disable the DashToDock swipe up gesture"
+msgstr "Włącza lub wyłącza gest wysuwania doku DashToDock w górę"
+
+#: src/features/preferences/pages/gesturesPage.ts:94
+#: src/features/preferences/pages/navigationBarPage.ts:112
+msgid "Swipe Distance Threshold"
+msgstr "Próg dystansu przeciągnięcia"
+
+#: src/features/preferences/pages/gesturesPage.ts:95
+msgid ""
+"Adjust how far you can swipe the dock before the overview gesture begins"
+msgstr ""
+"Określ, jak daleko można przeciągnąć dok przed rozpoczęciem gestu podglądu"
+
+#: src/features/preferences/pages/miscPage.ts:15
+msgid "Other"
+msgstr "Inne"
+
+#: src/features/preferences/pages/miscPage.ts:20
+msgid "Floating Screen Rotate Button"
+msgstr "Pływający przycisk obrotu ekranu"
+
+#: src/features/preferences/pages/miscPage.ts:21
+msgid ""
+"When auto-rotate is off, rotating your device triggers a temporary floating "
+"button in the corner of the screen, offering a quick way to adjust "
+"orientation."
+msgstr ""
+"Gdy automatyczny obrót jest wyłączony, obrócenie urządzenia wyświetla w rogu "
+"ekranu tymczasowy pływający przycisk umożliwiający szybką zmianę orientacji."
+
+#: src/features/preferences/pages/miscPage.ts:25
+msgid "Enable Floating Screen Rotate Button"
+msgstr "Włącz pływający przycisk obrotu ekranu"
+
+#: src/features/preferences/pages/miscPage.ts:26
+msgid "Toggle to enable or disable the floating screen rotate button feature"
+msgstr "Włącza lub wyłącza pływający przycisk obrotu ekranu"
+
+#: src/features/preferences/pages/miscPage.ts:34
+msgid "Virtual Touchpad"
+msgstr "Wirtualny panel dotykowy"
+
+#: src/features/preferences/pages/miscPage.ts:35
+msgid "Use your devices as a touchpad when connected to an external monitor."
+msgstr ""
+"Używaj ekranu urządzenia jako panelu dotykowego po podłączeniu zewnętrznego "
+"monitora."
+
+#: src/features/preferences/pages/miscPage.ts:38
+msgid "Enable Virtual Touchpad"
+msgstr "Włącz wirtualny panel dotykowy"
+
+#: src/features/preferences/pages/miscPage.ts:39
+msgid "Toggle to enable or disable the virtual touchpad feature"
+msgstr "Włącza lub wyłącza funkcję wirtualnego panelu dotykowego"
+
+#: src/features/preferences/pages/navigationBarPage.ts:30
+#: src/features/preferences/pages/navigationBarPage.ts:36
+msgid "Navigation Bar"
+msgstr "Pasek nawigacji"
+
+#: src/features/preferences/pages/navigationBarPage.ts:37
+msgid "Configure the behavior and appearance of the navigation bar"
+msgstr "Skonfiguruj zachowanie i wygląd paska nawigacji"
+
+#: src/features/preferences/pages/navigationBarPage.ts:40
+msgid "Enable Navigation Bar"
+msgstr "Włącz pasek nawigacji"
+
+#: src/features/preferences/pages/navigationBarPage.ts:41
+msgid "Toggle to enable or disable the navigation bar feature"
+msgstr "Włącza lub wyłącza funkcję paska nawigacji"
+
+#: src/features/preferences/pages/navigationBarPage.ts:45
+msgid "Mode"
+msgstr "Tryb"
+
+#: src/features/preferences/pages/navigationBarPage.ts:46
+msgid "Choose which kind of navigation experience you prefer"
+msgstr "Wybierz preferowany sposób nawigacji"
+
+#: src/features/preferences/pages/navigationBarPage.ts:49
+msgid "Buttons"
+msgstr "Przyciski"
+
+#: src/features/preferences/pages/navigationBarPage.ts:54
+msgid "Ignore Touch Mode"
+msgstr "Ignoruj tryb dotykowy"
+
+#: src/features/preferences/pages/navigationBarPage.ts:55
+msgid ""
+"Enable the navigation bar regardless of whether GNOME Shell's touch mode is "
+"enabled or supported on this device"
+msgstr ""
+"Włącz pasek nawigacji niezależnie od tego, czy tryb dotykowy powłoki GNOME "
+"jest włączony lub obsługiwany na tym urządzeniu"
+
+#: src/features/preferences/pages/navigationBarPage.ts:60
+msgid "Monitor"
+msgstr "Monitor"
+
+#: src/features/preferences/pages/navigationBarPage.ts:61
+msgid "Select a monitor to show the navigation bar on"
+msgstr "Wybierz monitor, na którym ma być wyświetlany pasek nawigacji"
+
+#: src/features/preferences/pages/navigationBarPage.ts:62
+msgid ""
+"Select a monitor you'd like the navigation bar to appear on. The navigation "
+"bar will only show up when the selected monitor is connected."
+msgstr ""
+"Wybierz monitor, na którym ma się pojawiać pasek nawigacji. Pasek będzie "
+"widoczny tylko wtedy, gdy wybrany monitor jest podłączony."
+
+#: src/features/preferences/pages/navigationBarPage.ts:67
+msgid "Primary Monitor Follows Navigation Bar"
+msgstr "Główny monitor podąża za paskiem nawigacji"
+
+#: src/features/preferences/pages/navigationBarPage.ts:68
+msgid ""
+"Change the primary monitor to the one the navigation bar appears on, "
+"whenever it's visible"
+msgstr ""
+"Ustawia jako główny ten monitor, na którym wyświetlany jest pasek nawigacji, "
+"gdy jest on widoczny"
+
+#: src/features/preferences/pages/navigationBarPage.ts:77
+msgid "Gestures Navigation Bar"
+msgstr "Pasek nawigacji gestami"
+
+#: src/features/preferences/pages/navigationBarPage.ts:80
+msgid "Reserve Space"
+msgstr "Rezerwuj miejsce"
+
+#: src/features/preferences/pages/navigationBarPage.ts:81
+msgid ""
+"Keep space available for the navigation bar to avoid overlaying windows. If "
+"disabled, the navigation bar is shown on top of overlapping windows and "
+"adjusts its color dynamically."
+msgstr ""
+"Rezerwuje miejsce na ekranie dla paska nawigacji, aby nie zasłaniał okien. "
+"Po wyłączeniu pasek jest wyświetlany ponad oknami i dynamicznie dopasowuje "
+"swój kolor."
+
+#: src/features/preferences/pages/navigationBarPage.ts:86
+msgid "Invisible Mode"
+msgstr "Tryb niewidoczny"
+
+#: src/features/preferences/pages/navigationBarPage.ts:87
+msgid "Make the navigation bar invisible while retaining its functionality"
+msgstr "Ukrywa pasek nawigacji przy zachowaniu jego pełnej funkcjonalności"
+
+#: src/features/preferences/pages/navigationBarPage.ts:89
+msgid "Never"
+msgstr "Nigdy"
+
+#: src/features/preferences/pages/navigationBarPage.ts:90
+msgid "When not in touch mode"
+msgstr "Poza trybem dotykowym"
+
+#: src/features/preferences/pages/navigationBarPage.ts:91
+msgid "Always"
+msgstr "Zawsze"
+
+#: src/features/preferences/pages/navigationBarPage.ts:96
+msgid ""
+"You likely want to enable \"Ignore Touch Mode\" (above) to make this work as "
+"intended."
+msgstr ""
+"Prawdopodobnie warto włączyć opcję „Ignoruj tryb dotykowy” powyżej, aby to "
+"ustawienie działało zgodnie z oczekiwaniami."
+
+#: src/features/preferences/pages/navigationBarPage.ts:113
+msgid "Adjust how far you need to swipe to open the overview or app grid"
+msgstr ""
+"Dostosuj długość przeciągnięcia potrzebną do otwarcia podglądu lub siatki "
+"programów"
+
+#: src/features/preferences/pages/navigationBarPage.ts:133
+msgid "Buttons Navigation Bar"
+msgstr "Pasek nawigacji z przyciskami"
+
+#: src/features/preferences/pages/navigationBarPage.ts:152
+msgid "Keyboard"
+msgstr "Klawiatura"
+
+#: src/features/preferences/pages/navigationBarPage.ts:153
+msgid "Previous workspace"
+msgstr "Poprzedni obszar roboczy"
+
+#: src/features/preferences/pages/navigationBarPage.ts:154
+msgid "Next workspace"
+msgstr "Następny obszar roboczy"
+
+#: src/features/preferences/pages/navigationBarPage.ts:155
+msgid "Overview"
+msgstr "Podgląd"
+
+#: src/features/preferences/pages/navigationBarPage.ts:156
+msgid "App grid"
+msgstr "Siatka programów"
+
+#: src/features/preferences/pages/navigationBarPage.ts:157
+msgid "Back"
+msgstr "Wstecz"
+
+#: src/features/preferences/pages/navigationBarPage.ts:158
+msgid "Spacer"
+msgstr "Odstęp"
+
+#: src/features/preferences/pages/navigationBarPage.ts:211
+msgid "Navigation Bar Layout"
+msgstr "Układ paska nawigacji"
+
+#: src/features/preferences/pages/navigationBarPage.ts:215
+msgid ""
+"Configure your navigation bar layout by dragging buttons into the left, "
+"middle or right box."
+msgstr ""
+"Dostosuj układ paska nawigacji, przeciągając przyciski do lewej, środkowej "
+"lub prawej sekcji."
+
+#: src/features/preferences/pages/navigationBarPage.ts:221
+msgid "Place buttons you don't want to use in the navigation bar in this box:"
+msgstr ""
+"Przeciągnij tutaj przyciski, których nie chcesz używać na pasku nawigacji:"
+
+#: src/features/preferences/pages/navigationBarPage.ts:322
+msgid "Navigation Bar Buttons"
+msgstr "Przyciski paska nawigacji"
+
+#: src/features/preferences/pages/navigationBarPage.ts:389
+#: src/features/preferences/pages/navigationBarPage.ts:393
+msgid "Built-in display"
+msgstr "Wbudowany ekran"
+
+#: src/features/preferences/pages/navigationBarPage.ts:391
+#, javascript-format
+msgid "%s (disconnected)"
+msgstr "%s (odłączony)"
+
+#: src/features/preferences/pages/oskPage.ts:21
+msgid "OSK"
+msgstr "Klawiatura ekranowa"
+
+#: src/features/preferences/pages/oskPage.ts:26
+msgid "OSK Key Popups"
+msgstr "Podpowiedzi klawiszy (OSK)"
+
+#: src/features/preferences/pages/oskPage.ts:27
+msgid ""
+"Configure the popups appearing when pressing a button in the On-Screen-"
+"Keyboard (OSK)."
+msgstr ""
+"Skonfiguruj dymki pojawiające się po naciśnięciu klawisza na klawiaturze "
+"ekranowej (OSK)."
+
+#: src/features/preferences/pages/oskPage.ts:30
+msgid "Enable OSK Key Popups"
+msgstr "Włącz podpowiedzi klawiszy"
+
+#: src/features/preferences/pages/oskPage.ts:31
+msgid "Toggle to enable or disable the OSK key popup feature"
+msgstr "Włącza lub wyłącza dymki podpowiedzi na klawiaturze ekranowej"
+
+#: src/features/preferences/pages/oskPage.ts:35
+msgid "Popup Style"
+msgstr "Styl podpowiedzi"
+
+#: src/features/preferences/pages/oskPage.ts:36
+msgid "Specify how prominent key popups should be"
+msgstr "Określ wyrazistość dymków podpowiedzi klawiszy"
+
+#: src/features/preferences/pages/oskPage.ts:38
+msgid "Accent"
+msgstr "Wyrazisty"
+
+#: src/features/preferences/pages/oskPage.ts:39
+msgid "Subtle"
+msgstr "Subtelny"
+
+#: src/features/preferences/pages/oskPage.ts:44
+msgid "Popup Duration"
+msgstr "Czas wyświetlania podpowiedzi"
+
+#: src/features/preferences/pages/oskPage.ts:45
+msgid "Set how long (in milliseconds) to show the OSK key popups"
+msgstr "Ustaw czas wyświetlania dymków podpowiedzi klawiszy (w milisekundach)"
+
+#: src/features/preferences/pages/oskPage.ts:58
+msgid "OSK Gestures"
+msgstr "Gesty klawiatury ekranowej"
+
+#: src/features/preferences/pages/oskPage.ts:59
+msgid "Fine-tune how the OSK reacts to touch events."
+msgstr "Dostosuj reakcję klawiatury ekranowej na zdarzenia dotykowe."
+
+#: src/features/preferences/pages/oskPage.ts:62
+msgid "Enable Swipe-To-Close"
+msgstr "Włącz zamykanie przeciągnięciem"
+
+#: src/features/preferences/pages/oskPage.ts:63
+msgid "Enable this if you'd like to swipe down the OSK to smoothly close it"
+msgstr ""
+"Pozwala płynnie zamknąć klawiaturę ekranową poprzez przeciągnięcie w dół"
+
+#: src/features/preferences/pages/oskPage.ts:67
+msgid "Enable Extended Keys"
+msgstr "Włącz rozszerzone obszary klawiszy"
+
+#: src/features/preferences/pages/oskPage.ts:68
+msgid ""
+"Taps near to or between keys will register as keypresses, helping you avoid "
+"missed keys"
+msgstr ""
+"Dotknięcia w pobliżu klawiszy lub między nimi są rejestrowane jako "
+"naciśnięcia, co zmniejsza liczbę pomyłek"
+
+#: src/features/preferences/pages/oskPage.ts:76
+msgid "Quick Paste Action"
+msgstr "Szybkie wklejanie"
+
+#: src/features/preferences/pages/oskPage.ts:77
+msgid ""
+"Show a quick paste action button in the OSK suggestion bar when having "
+"copied something to the clipboard recently."
+msgstr ""
+"Wyświetla przycisk szybkiego wklejania na pasku podpowiedzi klawiatury "
+"ekranowej po niedawnym skopiowaniu tekstu do schowka."
+
+#: src/features/preferences/pages/oskPage.ts:81
+msgid "Enable OSK Quick Paste Action"
+msgstr "Włącz szybkie wklejanie na klawiaturze ekranowej"
+
+#: src/features/preferences/pages/oskPage.ts:82
+msgid "Whether to enable the OSK quick paste action button or not"
+msgstr "Włącza lub wyłącza przycisk szybkiego wklejania na klawiaturze ekranowej"
+
+#: src/features/preferences/pages/oskPage.ts:89
+msgid "Space Bar IME Switching"
+msgstr "Przełączanie układu spacją"
+
+#: src/features/preferences/pages/oskPage.ts:90
+msgid "Switch keyboard layouts by swiping the space bar."
+msgstr "Przełączaj układy klawiatury, przeciągając palcem po spacji."
+
+#: src/features/preferences/pages/oskPage.ts:93
+msgid "Enable Space Bar IME Switching"
+msgstr "Włącz przełączanie układu spacją"
+
+#: src/features/preferences/pages/oskPage.ts:94
+msgid "Whether to enable the space bar IME switching gesture or not"
+msgstr "Włącza lub wyłącza gest zmiany układu klawiatury na spacji"
+
+#: src/features/preferences/pages/oskPage.ts:98
+msgid "Space Bar IME Indicator Mode"
+msgstr "Tryb wskaźnika układu na spacji"
+
+#: src/features/preferences/pages/oskPage.ts:99
+msgid "Choose which layouts to show in the space bar"
+msgstr "Wybierz, które układy mają być widoczne na spacji"
+
+#: src/features/preferences/pages/oskPage.ts:101
+msgid "All"
+msgstr "Wszystkie"
+
+#: src/features/preferences/pages/oskPage.ts:102
+msgid "Current"
+msgstr "Bieżący"
+
+#: src/features/preferences/pages/oskPage.ts:103
+msgid "None"
+msgstr "Brak"
+
+#: src/features/virtualTouchpad/virtualTouchpadQuickSettingsItem.ts:20
+msgid "Open virtual touchpad"
+msgstr "Otwórz wirtualny panel dotykowy"
+
+#: src/utils/showFeatureInitializationErrorNotification.ts:22
+#, javascript-format
+msgid ""
+"An error occurred while initializing the feature \"%s\". This is likely due "
+"to a (partially) incompatible environment, for example a modified version of "
+"GNOME Shell such as in Ubuntu. The feature has been disabled for now – "
+"unaffected features might continue working."
+msgstr ""
+"Wystąpił błąd podczas inicjalizacji funkcji „%s”. Prawdopodobnie wynika to z "
+"częściowo niezgodnego środowiska, na przykład zmodyfikowanej wersji powłoki "
+"GNOME (jak w Ubuntu). Funkcja została tymczasowo wyłączona – pozostałe "
+"funkcje mogą działać normalnie."
+
+#: src/utils/showFeatureInitializationErrorNotification.ts:25
+#, javascript-format
+msgid ""
+"An error occurred while initializing the feature \"%s\". This is likely due "
+"to a (partially) incompatible environment, for example a modified version of "
+"GNOME Shell such as in Ubuntu. The feature has not been disabled, since this "
+"is a debug build – unaffected features might continue working."
+msgstr ""
+"Wystąpił błąd podczas inicjalizacji funkcji „%s”. Prawdopodobnie wynika to z "
+"częściowo niezgodnego środowiska, na przykład zmodyfikowanej wersji powłoki "
+"GNOME (jak w Ubuntu). Funkcja nie została wyłączona, ponieważ jest to "
+"kompilacja debugowa – pozostałe funkcje mogą działać normalnie."
+
+#: src/utils/showFeatureInitializationErrorNotification.ts:29
+msgid "Couldn't initialize feature"
+msgstr "Nie udało się zainicjalizować funkcji"
+
+#: src/utils/showFeatureInitializationErrorNotification.ts:33
+msgid "See details"
+msgstr "Zobacz szczegóły"
+
+#: src/utils/showFeatureInitializationErrorNotification.ts:34
+msgid "Report issue"
+msgstr "Zgłoś błąd"
+
+#: src/utils/showFeatureInitializationErrorNotification.ts:60
+msgid "Error during TouchUp initialization"
+msgstr "Błąd podczas inicjalizacji TouchUp"
+
+#: src/utils/showFeatureInitializationErrorNotification.ts:61
+#, javascript-format
+msgid "An error occurred during initializing the \"%s\" feature"
+msgstr "Wystąpił błąd podczas inicjalizacji funkcji „%s”"
+
+#: src/utils/showFeatureInitializationErrorNotification.ts:85
+msgid "Report this information"
+msgstr "Zgłoś te informacje"
+
+#: src/utils/showFeatureInitializationErrorNotification.ts:93
+msgid "Close"
+msgstr "Zamknij"

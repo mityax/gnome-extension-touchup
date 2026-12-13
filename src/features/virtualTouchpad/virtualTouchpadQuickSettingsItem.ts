@@ -4,6 +4,7 @@ import {QuickSettingsItem} from "resource:///org/gnome/shell/ui/quickSettings.js
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import Meta from "gi://Meta";
 import GLib from "gi://GLib";
+import {_} from "$src/utils/i18n";
 
 export class VirtualTouchpadQuickSettingsItem extends QuickSettingsItem {
     static {
@@ -16,7 +17,7 @@ export class VirtualTouchpadQuickSettingsItem extends QuickSettingsItem {
             canFocus: true,
             iconName: 'input-touchpad-symbolic',
             visible: !Main.sessionMode.isGreeter,  // TODO: potentially adjust when greeter is supported
-            accessibleName: 'Open virtual touchpad',
+            accessibleName: _('Open virtual touchpad'),
         });
 
         this.connect('clicked', () => {

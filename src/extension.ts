@@ -12,6 +12,7 @@ import {TouchModeService} from "$src/services/touchModeService";
 import {DonationsFeature} from "$src/features/donations/donationsFeature";
 import {NotificationService} from "$src/services/notificationService";
 import {initLogger, logger, uninitLogger} from "$src/core/logging";
+import {initGettext} from "$src/utils/i18n";
 import {DisablePanelDragService} from "$src/services/disablePanelDragService";
 import {ExtensionFeatureManager, FeatureMeta, SessionMode} from "$src/core/extensionFeatureManager";
 import * as Main from "resource:///org/gnome/shell/ui/main.js";
@@ -32,6 +33,7 @@ export default class TouchUpExtension extends Extension {
         TouchUpExtension.instance = this;
 
         initLogger();
+        initGettext((msgid) => this.gettext(msgid));
 
         logger.debug("*************************************************")
         logger.debug(`          Starting TouchUp v. ${this.metadata.version}          `)
@@ -238,6 +240,7 @@ export default class TouchUpExtension extends Extension {
         logger.debug("TouchUp extension successfully unloaded.");
 
         uninitLogger();
+        initGettext((msgid) => msgid);
 
         TouchUpExtension.instance = undefined;
     }

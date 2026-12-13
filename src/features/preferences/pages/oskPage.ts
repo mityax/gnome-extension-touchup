@@ -8,6 +8,7 @@ import {
     buildSwitchRow,
     buildToggleButtonRow
 } from "$src/features/preferences/uiUtils";
+import {_} from "$src/utils/i18n";
 
 export class OskPage extends Adw.PreferencesPage {
     static {
@@ -17,31 +18,31 @@ export class OskPage extends Adw.PreferencesPage {
     constructor() {
         super({
             name: 'osk',
-            title: "OSK",
+            title: _("OSK"),
             icon_name: "input-keyboard-symbolic",
         });
 
         this.add(buildPreferencesGroup({
-            title: "OSK Key Popups",
-            description: "Configure the popups appearing when pressing a button in the On-Screen-Keyboard (OSK).",
+            title: _("OSK Key Popups"),
+            description: _("Configure the popups appearing when pressing a button in the On-Screen-Keyboard (OSK)."),
             children: [
                 buildSwitchRow({
-                    title: "Enable OSK Key Popups",
-                    subtitle: "Toggle to enable or disable the OSK key popup feature",
+                    title: _("Enable OSK Key Popups"),
+                    subtitle: _("Toggle to enable or disable the OSK key popup feature"),
                     setting: settings.osk.keyPopups.enabled
                 }),
                 buildToggleButtonRow({
-                    title: "Popup Style",
-                    subtitle: "Specify how prominent key popups should be",
+                    title: _("Popup Style"),
+                    subtitle: _("Specify how prominent key popups should be"),
                     items: [
-                        { label: "Accent", value: "accent" },
-                        { label: "Subtle", value: "subtle" },
+                        { label: _("Accent"), value: "accent" },
+                        { label: _("Subtle"), value: "subtle" },
                     ],
                     setting: settings.osk.keyPopups.style,
                 }),
                 buildSpinRow({
-                    title: "Popup Duration",
-                    subtitle: "Set how long (in milliseconds) to show the OSK key popups",
+                    title: _("Popup Duration"),
+                    subtitle: _("Set how long (in milliseconds) to show the OSK key popups"),
                     setting: settings.osk.keyPopups.duration,
                     adjustment: new Gtk.Adjustment({
                         lower: settings.osk.keyPopups.duration.min,
@@ -54,52 +55,52 @@ export class OskPage extends Adw.PreferencesPage {
         }));
 
         this.add(buildPreferencesGroup({
-            title: "OSK Gestures",
-            description: "Fine-tune how the OSK reacts to touch events.",
+            title: _("OSK Gestures"),
+            description: _("Fine-tune how the OSK reacts to touch events."),
             children: [
                 buildSwitchRow({
-                    title: "Enable Swipe-To-Close",
-                    subtitle: "Enable this if you'd like to swipe down the OSK to smoothly close it",
+                    title: _("Enable Swipe-To-Close"),
+                    subtitle: _("Enable this if you'd like to swipe down the OSK to smoothly close it"),
                     setting: settings.osk.gestures.swipeToClose.enabled,
                 }),
                 buildSwitchRow({
-                    title: "Enable Extended Keys",
-                    subtitle: "Taps near to or between keys will register as keypresses, helping you avoid missed " +
-                        "keys",
+                    title: _("Enable Extended Keys"),
+                    subtitle: _("Taps near to or between keys will register as keypresses, helping you avoid missed " +
+                        "keys"),
                     setting: settings.osk.gestures.extendKeys.enabled,
                 }),
             ]
         }));
 
         this.add(buildPreferencesGroup({
-            title: "Quick Paste Action",
-            description: "Show a quick paste action button in the OSK suggestion bar when having copied " +
-                "something to the clipboard recently.",
+            title: _("Quick Paste Action"),
+            description: _("Show a quick paste action button in the OSK suggestion bar when having copied " +
+                "something to the clipboard recently."),
             children: [
                 buildSwitchRow({
-                    title: "Enable OSK Quick Paste Action",
-                    subtitle: "Whether to enable the OSK quick paste action button or not",
+                    title: _("Enable OSK Quick Paste Action"),
+                    subtitle: _("Whether to enable the OSK quick paste action button or not"),
                     setting: settings.osk.quickPasteAction.enabled,
                 }),
             ]
         }));
 
         this.add(buildPreferencesGroup({
-            title: "Space Bar IME Switching",
-            description: "Switch keyboard layouts by swiping the space bar.",
+            title: _("Space Bar IME Switching"),
+            description: _("Switch keyboard layouts by swiping the space bar."),
             children: [
                 buildSwitchRow({
-                    title: "Enable Space Bar IME Switching",
-                    subtitle: "Whether to enable the space bar IME switching gesture or not",
+                    title: _("Enable Space Bar IME Switching"),
+                    subtitle: _("Whether to enable the space bar IME switching gesture or not"),
                     setting: settings.osk.spaceBarIMESwitching.enabled,
                 }),
                 buildToggleButtonRow({
-                    title: "Space Bar IME Indicator Mode",
-                    subtitle: "Choose which layouts to show in the space bar",
+                    title: _("Space Bar IME Indicator Mode"),
+                    subtitle: _("Choose which layouts to show in the space bar"),
                     items: [
-                        { label: 'All',     value: 'all' },
-                        { label: 'Current', value: 'current' },
-                        { label: 'None',    value: 'none' },
+                        { label: _('All'),     value: 'all' },
+                        { label: _('Current'), value: 'current' },
+                        { label: _('None'),    value: 'none' },
                     ],
                     setting: settings.osk.spaceBarIMESwitching.indicatorMode,
                 }),
