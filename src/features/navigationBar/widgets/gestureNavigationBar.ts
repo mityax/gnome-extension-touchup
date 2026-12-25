@@ -349,10 +349,12 @@ class NavigationBarGestureManager extends EventEmitter<{
                 : Main.keyboard.close();
 
         } else if (Main.keyboard._keyboard
-            && state.pressCoordinates.x < LEFT_EDGE_OFFSET * this._scaleFactor
             && state.firstMotionDirection?.axis === 'vertical') {
 
-            this._isKeyboardGesture = true;
+            const monitorRect = this._getMonitorRect(state.pressCoordinates.x, state.pressCoordinates.y);
+            if (state.pressCoordinates.x < monitorRect.x + LEFT_EDGE_OFFSET * this._scaleFactor) {
+                this._isKeyboardGesture = true;
+            }
         }
 
         if (!this._isKeyboardGesture) {
