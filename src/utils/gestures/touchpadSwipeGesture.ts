@@ -1,5 +1,6 @@
 import Clutter from "gi://Clutter";
-import { GrabHelper } from 'resource:///org/gnome/shell/ui/grabHelper.js';
+// @ts-ignore: module missing in girs
+import {GrabHelper} from 'resource:///org/gnome/shell/ui/grabHelper.js';
 import EventEmitter from "../eventEmitter";
 import St from "gi://St";
 

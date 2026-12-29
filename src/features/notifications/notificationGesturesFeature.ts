@@ -17,8 +17,8 @@ import ExtensionFeature from "$src/core/extensionFeature";
 import {GestureRecognizer, GestureState} from "$src/utils/gestures/gestureRecognizer";
 import {SmoothFollower, SmoothFollowerLane} from "$src/utils/gestures/smoothFollower";
 import {TouchpadSwipeGesture, TouchpadSwipeGestureState} from "$src/utils/gestures/touchpadSwipeGesture";
-import Ref = Widgets.Ref;
 import {logger} from "$src/core/logging";
+import Ref = Widgets.Ref;
 
 
 const TOUCHPAD_MOTION_FACTOR = 5;      // factor by which touchpad motion is multiplied to convert to notification displacement on screen
@@ -444,10 +444,6 @@ class SwipeGesturesHelper {
             duration: 200,
             mode: Clutter.AnimationMode.EASE_OUT_BACK,
         });
-    }
-
-    private _onTouchpadScrollEvent(event: Clutter.Event) {
-
     }
 }
 

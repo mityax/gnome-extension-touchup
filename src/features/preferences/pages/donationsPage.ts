@@ -123,8 +123,7 @@ export class DonationsPage extends Adw.PreferencesPage {
 
         for (let r of feedbackPlatforms) {
             const card = new Gtk.Box({
-                cssClasses: ['card', 'padding-normal'],
-                marginBottom: 10,
+                cssClasses: ['card', 'card-row', 'padding-normal'],
                 orientation: Gtk.Orientation.HORIZONTAL,
             });
             card.append(new Gtk.Label({ label: r.title }));
