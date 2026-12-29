@@ -1,7 +1,8 @@
 import Adw from "gi://Adw";
 import GObject from "gi://GObject";
 import {settings} from "$src/settings";
-import {buildPreferencesGroup, buildSwitchRow} from "$src/features/preferences/uiUtils";
+import {buildPreferencesGroup, buildSubpageActionRow, buildSwitchRow} from "$src/features/preferences/uiUtils";
+import {TouchModeActionsPage} from "./touchModeActionsPage";
 
 export class MiscPage extends Adw.PreferencesPage {
     static {
@@ -26,6 +27,23 @@ export class MiscPage extends Adw.PreferencesPage {
                     setting: settings.screenRotateUtils.floatingScreenRotateButtonEnabled
                 }),
             ]
+        }));
+
+        this.add(buildPreferencesGroup({
+            title: "Touch Mode Actions",
+            description: "Set up custom commands to run whenever the Shell's touch mode changes.",
+            children: [
+                buildSwitchRow({
+                    title: "Enable Touch Mode Actions",
+                    subtitle: "Toggle to enable or disable the touch mode actions feature",
+                    setting: settings.touchModeActions.enabled,
+                }),
+                buildSubpageActionRow({
+                    title: "Configure Touch Mode Actions",
+                    subtitle: "Specify which commands to run on touch mode change",
+                    subpage: new TouchModeActionsPage(),
+                }),
+            ],
         }));
 
         BETA:

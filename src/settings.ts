@@ -206,6 +206,13 @@ export const settings = {
         floatingScreenRotateButtonEnabled: new BoolSetting('screen-rotate-utils-floating-screen-rotate-button-enabled', true),
     },
 
+    notificationGestures: {
+        /**
+          * Whether to enable touchscreen gestures for notifications or not.
+          */
+        enabled: new BoolSetting('notification-gestures-enabled', true),
+    },
+
     doubleTapToSleep: {
         /**
          * Whether to enable double-tap-to-sleep on panel and desktop background or not.
@@ -213,11 +220,21 @@ export const settings = {
         enabled: new BoolSetting('double-tap-to-sleep-enabled', true),
     },
 
-    notificationGestures: {
+    touchModeActions: {
         /**
-         * Whether to enable touchscreen gestures for notifications or not.
+         * Whether to enable the touch mode actions feature.
          */
-        enabled: new BoolSetting('notification-gestures-enabled', true),
+        enabled: new BoolSetting('touch-mode-actions-enabled', true),
+
+        /**
+          * Commands to be run whenever the Shell's touch mode is enabled.
+          */
+        touchModeActionsOnEnable: new StringListSetting('touch-mode-actions-on-enable', []),
+
+        /**
+          * Commands to be run whenever the Shell's touch mode is enabled.
+          */
+        touchModeActionsOnDisable: new StringListSetting('touch-mode-actions-on-disable', []),
     },
 
     virtualTouchpad: {
@@ -251,4 +268,3 @@ export const settings = {
      */
     initialPreferencesPage: new EnumSetting<'donations' | 'default'>('preferences-initial-page', 'default'),
 }
-

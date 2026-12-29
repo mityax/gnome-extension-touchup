@@ -6,7 +6,7 @@ import {Ref} from "$src/utils/ui/widgets";
 import Clutter from "gi://Clutter";
 import {css} from "$src/utils/ui/css";
 import Graphene from "gi://Graphene";
-import {DevToolToggleButton} from "$src/features/developmentTools/developmentToolButton";
+import {DevToolButton, DevToolToggleButton} from "$src/features/developmentTools/developmentToolButton";
 import TouchUpExtension from "$src/extension";
 import {HotRestartButton} from "$src/features/developmentTools/hotRestartButton";
 import GLib from "gi://GLib";
@@ -38,7 +38,7 @@ export class DevelopmentTools extends ExtensionFeature {
     // Note: This is intentionally not a patch; this is state that needs to be persisted through hot-reloads.
     // Since the DevelopmentTools code will not be included in release builds this is not a problem for code review.
     private _hotRestartButton: Ref<HotRestartButton> = new Ref();
-    
+
     get _persistedState(): _PersistedState {
         // @ts-ignore
         return window._touchUpPersistedState ??= {
@@ -68,6 +68,15 @@ export class DevelopmentTools extends ExtensionFeature {
             new DevelopmentLogDisplayButton({
                 initialValue: this._persistedState.showLogDisplays,
                 onPressed: (v) => this._persistedState.showLogDisplays = v,
+            }),
+            new Widgets.Bin({ width: 10 }),
+            new DevToolButton({
+                label: 'Open Extension Preferences',
+                icon: 'org.gnome.Settings-symbolic',
+                onPressed: () => GLib.spawn_async(
+                    null, ['/bin/sh', '-c', `gnome-extensions prefs "${TouchUpExtension.instance!.metadata.uuid}"`],
+                    null, GLib.SpawnFlags.DEFAULT,
+                ),
             }),
             new Widgets.Bin({width: 10}),
             new DevToolToggleButton({
@@ -134,7 +143,7 @@ export class DevelopmentTools extends ExtensionFeature {
         const source = new EventSource(watchEventUrl);
 
         let stopRebuildIndicator: (() => any) | undefined;
-        
+
         source.on('rebuild-started', () => {
             logger.debug("Rebuild started");
             stopRebuildIndicator = this._hotRestartButton.current?.notifyRebuildStarted();
@@ -156,7 +165,7 @@ export class DevelopmentTools extends ExtensionFeature {
                 // We're lazy here and just check whether '.js"' or '.ts"' is present in that string:
                 stylesheetsOnly: !/\.[jt]s"/.test(data),
             }).catch((e) => void logger.error("Error during auto-hot-reloading extension: ", e));
-            
+
             stopRebuildIndicator?.();
         }, 500));
 
@@ -190,6 +199,3 @@ export class DevelopmentTools extends ExtensionFeature {
         //})
     }
 }
-
-
-

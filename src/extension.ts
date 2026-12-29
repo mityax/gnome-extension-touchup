@@ -169,6 +169,15 @@ export default class TouchUpExtension extends Extension {
             },
         });
 
+        await this.defineFeature({
+            name: 'touch-mode-actions',
+            setting: settings.touchModeActions.enabled,
+            create: async pm => {
+              const m = (await import('$src/features/touchModeActions/touchModeActionsFeature'));
+              return new m.TouchModeActionsFeature(pm);
+            }
+        })
+
         BETA:
             await this.defineFeature({
                 name: 'virtual-touchpad',

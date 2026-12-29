@@ -1,12 +1,13 @@
 import ExtensionFeature from "$src/core/extensionFeature";
 import {PatchManager} from "$src/core/patchManager";
-import Signal from "$src/utils/signal";
-import Clutter from "gi://Clutter";
 
 
-export class TouchModeService extends ExtensionFeature {
+export class TouchModeService extends ExtensionFeature<{
+    'changed': [boolean],
+    'enabled': [],
+    'disabled': [],
+}> {
     private _enforceTouchMode: boolean = false;
-    readonly onChanged: Signal<boolean> = new Signal<boolean>();
 
     constructor(pm: PatchManager) {
         super(pm);
@@ -19,7 +20,8 @@ export class TouchModeService extends ExtensionFeature {
     }
 
     private _onChanged() {
-        this.onChanged.emit(this.isTouchModeActive);
+        this.emit(this.isTouchModeActive ? 'enabled' : 'disabled');
+        this.emit('changed', this.isTouchModeActive);
     }
 
     get isTouchModeActive(): boolean {
@@ -31,7 +33,11 @@ export class TouchModeService extends ExtensionFeature {
     }
 
     set enforceTouchMode(value: boolean) {
+        const oldValue = this._enforceTouchMode;
         this._enforceTouchMode = value;
-        this._onChanged();
+
+        if (oldValue != value) {
+            this._onChanged();
+        }
     }
 }

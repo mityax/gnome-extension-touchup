@@ -6,14 +6,17 @@ import Align = Gtk.Align;
 
 
 export function buildPreferencesGroup(props: {
-    title: string,
+    title?: string,
     description?: string,
+    headerSuffix?: Gtk.Widget,
     children?: Gtk.Widget[],
     onCreated?: (group: Adw.PreferencesGroup) => void,
 }) {
     const group = new Adw.PreferencesGroup({
-        title: props.title,
-        description: props.description ?? '',
+        title: props.title ?? "",
+        description: props.description ?? "",
+        // @ts-ignore: Type hint error - headerSuffix must be `null`, not `undefined`, when not given
+        headerSuffix: props.headerSuffix ?? null,
     });
     props.children?.forEach(c => group.add(c));
     props.onCreated?.(group);
@@ -184,5 +187,42 @@ export function buildToggleButtonRow<T>(props: {
     row.set_activatable_widget(buttonBox);
 
     props.onCreated?.(row, toggleGroup);
+    return row;
+}
+
+
+export function buildSubpageActionRow(props: {
+    title: string,
+    subtitle?: string,
+    pageTitle?: string,
+    subpage: Gtk.Widget,
+    navView?: Adw.NavigationView,
+}) {
+    const row = new Adw.ActionRow({
+        title: props.title,
+        subtitle: props.subtitle,
+        activatable: true,
+    });
+    row.add_suffix(new Gtk.Image({ icon_name: 'go-next-symbolic' }));
+
+    //GLib.spawn_sync(null, ["/bin/bash", "-c", "notify-send 0"], null, GLib.SpawnFlags.DEFAULT, null);
+
+    const toolbarView = new Adw.ToolbarView({
+        content: props.subpage
+    });
+    // The window already has close buttons, so hide them here
+    toolbarView.add_top_bar(new Adw.HeaderBar({}));
+
+    const page = new Adw.NavigationPage({
+        title: props.pageTitle ?? props.title,
+        child: toolbarView,
+    });
+
+    row.connect("activated", () => {
+        const navView = props.navView ?? row.get_ancestor(Adw.NavigationView.$gtype) as Adw.NavigationView;
+
+        navView.push(page);
+    });
+
     return row;
 }

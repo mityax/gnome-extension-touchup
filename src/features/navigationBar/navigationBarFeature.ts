@@ -30,7 +30,7 @@ export class NavigationBarFeature extends ExtensionFeature<{
         super(pm);
 
         // Connect to touch mode changes:
-        this.pm.connectTo(TouchUpExtension.instance!.getFeature(TouchModeService)!.onChanged, 'changed', () =>
+        this.pm.connectTo(TouchUpExtension.instance!.getFeature(TouchModeService)!, 'changed', () =>
             this._updateVisibility());
 
         // Connect to monitor changes:
@@ -326,4 +326,3 @@ export class NavigationBarFeature extends ExtensionFeature<{
         super.destroy();
     }
 }
-

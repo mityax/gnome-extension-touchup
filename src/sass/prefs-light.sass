@@ -16,6 +16,9 @@
 .padding-normal
     padding: 15px
 
+.padding-large
+    padding: 25px
+
 .navigation-bar-page
     &__buttons-bar-layout
         padding: 10px 12px
@@ -35,6 +38,24 @@
 
             &--going-to-insert-before
                 margin-left: 24px
+
+.touch-actions-page
+    &__command
+        &__entry
+            margin-right: 10px
+            font-family: monospace
+
+.card-row
+    margin-top: 0
+
+    &:not(:last-child)
+        border-bottom-left-radius: 0
+        border-bottom-right-radius: 0
+
+    + .card-row
+        border-top-left-radius: 0
+        border-top-right-radius: 0
+
 
 .donations-page
     &__donation-option
@@ -63,4 +84,3 @@
 
         &--recommended
             border: 2px solid darkgoldenrod
-

@@ -46,7 +46,7 @@ export class VirtualTouchpadFeature extends ExtensionFeature {
             () => this.updateMonitor());
         void this.updateMonitor();
 
-        this.pm.connectTo(TouchUpExtension.instance!.getFeature(TouchModeService)!.onChanged, 'changed',
+        this.pm.connectTo(TouchUpExtension.instance!.getFeature(TouchModeService)!, 'changed',
             touchMode => {
                 this.setCanOpen(touchMode && (global.display.get_n_monitors() > 1 || devMode));
             })
@@ -125,5 +125,3 @@ export class VirtualTouchpadFeature extends ExtensionFeature {
         super.destroy();
     }
 }
-
-
