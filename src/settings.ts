@@ -220,6 +220,13 @@ export const settings = {
         enabled: new BoolSetting('double-tap-to-sleep-enabled', true),
     },
 
+    pinUnlock: {
+        /**
+         * Whether to enable the pin unlock feature.
+         */
+        enabled: new BoolSetting('pin-unlock-enabled', true),
+    },
+
     touchModeActions: {
         /**
          * Whether to enable the touch mode actions feature.

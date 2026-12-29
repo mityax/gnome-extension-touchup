@@ -112,3 +112,22 @@ StButton.message.touchup-notification--touched
     font-weight: normal
     font-size: 75%
     color: color.adjust($light-theme-color, $alpha: -0.25)
+
+
+.touchup-pin-unlock-pad
+    StButton
+        width: 60px
+        height: 60px
+        border-radius: 60px
+        margin: 5px
+        border: 2px transparent solid  // needed here for Blur My Shell to correctly handle the white border added below
+
+        &.bms-popup-blurred
+            border: 2px white solid
+
+        StIcon
+            width: 20px
+
+    &__number-button
+
+

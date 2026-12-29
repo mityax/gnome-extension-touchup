@@ -169,6 +169,17 @@ export default class TouchUpExtension extends Extension {
             },
         });
 
+        BETA:
+            await this.defineFeature({
+                name: 'pin-unlock',
+                setting: settings.pinUnlock.enabled,
+                sessionModes: [SessionMode.unlockDialog],
+                create: async pm => {
+                    const m = (await import('$src/features/pinUnlock/pinUnlockFeature'));
+                    return new m.PinUnlockFeature(pm);
+                }
+            })
+
         await this.defineFeature({
             name: 'touch-mode-actions',
             setting: settings.touchModeActions.enabled,
