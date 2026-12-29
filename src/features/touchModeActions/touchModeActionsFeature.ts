@@ -6,6 +6,7 @@ import TouchUpExtension from "$src/extension";
 import {TouchModeService} from "$src/services/touchModeService";
 import {PatchManager} from "$src/core/patchManager";
 import {settings} from "$src/settings";
+import {logger} from "$src/core/logging";
 
 
 export class TouchModeActionsFeature extends ExtensionFeature {
@@ -30,15 +31,14 @@ export class TouchModeActionsFeature extends ExtensionFeature {
         // Queue the commands (to avoid simultaneous runs on consecutive quick touch mode
         // switches), swallowing any errors to not break the chain:
         this._queue = this._queue
-            .then(() => this._runCommands(commands, enabled))
-            .catch((e) => this._onError(e));
+            .then(() => this._runCommands(commands, enabled));
     }
 
     private async _runCommands(commands: string[], touchModeEnabled: boolean): Promise<void> {
         const launcher = new Gio.SubprocessLauncher({
             flags: Gio.SubprocessFlags.STDIN_PIPE |
                    Gio.SubprocessFlags.STDOUT_PIPE |
-                   Gio.SubprocessFlags.STDERR_PIPE,
+                   Gio.SubprocessFlags.STDERR_MERGE,
         });
         launcher.setenv("TOUCHUP_VERSION", TouchUpExtension.instance?.metadata.version.toString(), false);
         launcher.setenv("TOUCH_MODE_ENABLED", touchModeEnabled ? '1' : '0', false);
@@ -47,15 +47,25 @@ export class TouchModeActionsFeature extends ExtensionFeature {
           try {
               const proc = launcher.spawnv([GLib.getenv('SHELL') ?? '/bin/sh', '-c', command]);
 
-              const success = await proc.wait_check_async(null);
-              console.log(`The process ${success ? 'succeeded' : 'failed'}`);
+              // @ts-ignore: return typehint misses `success`
+              const [stdout, _] = await proc.communicate_utf8_async(null, null);
+
+              if (proc.get_successful()) {
+                  logger.info(`Touch mode action succeeded: '${command}'`);
+              } else {
+                  this._onError(command, stdout.trim().length > 0 ? stdout : null);
+              }
           } catch (e) {
-              this._onError(e);
+              this._onError(command, e);
           }
         }
     }
 
-    private _onError(e: any): any {
-        throw new Error("Method not implemented.");
+    private _onError(command: string, e: any): any {
+        if (e !== null) {
+            logger.warn(`Touch mode action failed: '${command}':\n${e}`);
+        } else {
+            logger.warn(`Touch mode action failed (without any output): '${command}'`);
+        }
     }
 }
