@@ -226,7 +226,7 @@ export class WorkspaceGestureController extends GestureController<['left' | 'rig
     }
 
     protected _doProgress(progress: number) {
-        this._currentProgress = this._initialProgress + progress;
+        this._currentProgress = this._clampWSProgress(this._initialProgress + progress);
         this._wsController._switchWorkspaceUpdate({}, this._currentProgress);
     }
 
@@ -235,9 +235,11 @@ export class WorkspaceGestureController extends GestureController<['left' | 'rig
             // TODO: debug occasional cases of non-ending gesture
 
             if (direction === 'left' || direction === 'right') {
-                this._wsController._switchWorkspaceEnd({}, 500, Math.round(this._currentProgress + (direction == 'left' ? 0.5 : -0.5)));
+                const endProgress = Math.round(this._currentProgress + (direction == 'left' ? 0.5 : -0.5));
+                this._wsController._switchWorkspaceEnd({}, 500, this._clampWSProgress(endProgress));
             } else {
-                this._wsController._switchWorkspaceEnd({}, 500, Math.round(this._currentProgress));
+                const endProgress = Math.round(this._currentProgress);
+                this._wsController._switchWorkspaceEnd({}, 500, this._clampWSProgress(endProgress));
             }
         }
     }
@@ -264,5 +266,9 @@ export class WorkspaceGestureController extends GestureController<['left' | 'rig
 
     set monitorIndex(value: number) {
         this._monitorIndex = value;
+    }
+
+    private _clampWSProgress(value: number) {
+        return clamp(value, 0, global.workspaceManager.nWorkspaces - 1);
     }
 }
