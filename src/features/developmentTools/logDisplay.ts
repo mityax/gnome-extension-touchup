@@ -12,10 +12,8 @@ import {Delay} from "$src/utils/delay";
 import Pango from "gi://Pango";
 import Cogl from "gi://Cogl";
 import {showActorInfoPopup} from "$src/features/developmentTools/actorInfoPopup";
-import Stage = Clutter.Stage;
-import PolicyType = St.PolicyType;
-import Ref = Widgets.Ref;
-import ActorAlign = Clutter.ActorAlign;
+import GLib from "gi://GLib";
+import TouchUpExtension from "$src/extension";
 
 
 const MAX_LOG_HISTORY = 500;
@@ -29,6 +27,7 @@ export class DevelopmentLogDisplayButton extends DevToolToggleButton {
     private logDisplays: St.Widget[] = [];
     private readonly logAddedCallbacks: LogCallback[] = [];
     private readonly logCallbackId: number;
+    private readonly _systemLogHandlerId: number;
 
     constructor(props?: {initialValue?: boolean, onPressed?: (value: boolean) => void, ref?: Widgets.Ref<DevelopmentLogDisplayButton>}) {
         super({
@@ -49,6 +48,19 @@ export class DevelopmentLogDisplayButton extends DevToolToggleButton {
         this._addDisplays();
 
         this._onPressed(props?.initialValue ?? true);  // update initial visibility
+
+        this._systemLogHandlerId = GLib.log_set_handler(
+            'Gjs',
+            GLib.LogLevelFlags.LEVEL_CRITICAL | GLib.LogLevelFlags.LEVEL_WARNING,
+            (domain, level, message) => {
+                GLib.log_default_handler(domain, level, message, null); // forward to default handler first
+                this._onSystemLogCaptured(level, message);
+            });
+
+        Delay.s(2)
+            .then(() => {
+                throw new Error("Test error");
+            });
     }
 
     private _addDisplays() {
@@ -69,7 +81,13 @@ export class DevelopmentLogDisplayButton extends DevToolToggleButton {
 
     private _createLogDisplay(): LogDisplay {
         const display = new LogDisplay();
-        const cb = (msg: LogCallbackArguments) => display.addLogMessage(msg);
+        const cb = (msg: LogCallbackArguments) => {
+            try {
+                display.addLogMessage(msg)
+            } catch (e) {
+                // we've lost at this point; logs will still be in the journal
+            }
+        };
 
         this.logAddedCallbacks.push(cb);
 
@@ -89,15 +107,28 @@ export class DevelopmentLogDisplayButton extends DevToolToggleButton {
         }
     }
 
+    public addLogItem(item: LogCallbackArguments) {
+        this.logAddedCallbacks.forEach((c) => c(item));
+    }
+
+    /** Captures uncaught exception logs and adds them to all log displays. */
+    private _onSystemLogCaptured(level: GLib.LogLevelFlags, message: string) {
+        if (message.includes(TouchUpExtension.instance!.metadata.uuid)) {  // filter by uuid as it's contained in file paths for stacktraces related to this extension
+            this.addLogItem({
+                level: level === GLib.LogLevelFlags.LEVEL_CRITICAL ? 'error' : 'warn',
+                tag: 'touchup',
+                formattedMessage: message,
+                rawArguments: [message],
+            });
+        }
+    }
+
     vfunc_destroy() {
+        GLib.log_remove_handler('Gjs', this._systemLogHandlerId);
         removeLogCallback(this.logCallbackId);
         this.logDisplays.forEach((d) => d.destroy());
         this.logDisplays = [];
         super.destroy();
-    }
-
-    public addLogItem(item: LogCallbackArguments) {
-        this.logAddedCallbacks.forEach((c) => c(item));
     }
 }
 
@@ -107,16 +138,16 @@ class LogDisplay extends Widgets.Column {
         GObject.registerClass(this);
     }
 
-    private logMsgContainer: Ref<Widgets.Column>;
-    private scrollView: Ref<Widgets.ScrollView>;
-    private searchEntry: Ref<Widgets.Entry>;
+    private logMsgContainer: Widgets.Ref<Widgets.Column>;
+    private scrollView: Widgets.Ref<Widgets.ScrollView>;
+    private searchEntry: Widgets.Ref<Widgets.Entry>;
 
     constructor() {
-        const logMsgColumn = new Ref<Widgets.Column>();
-        const scrollView = new Ref<Widgets.ScrollView>();
-        const searchEntry = new Ref<Widgets.Entry>();
+        const logMsgColumn = new Widgets.Ref<Widgets.Column>();
+        const scrollView = new Widgets.Ref<Widgets.ScrollView>();
+        const searchEntry = new Widgets.Ref<Widgets.Entry>();
 
-        const sf = St.ThemeContext.get_for_stage(global.stage as Stage).scaleFactor;
+        const sf = St.ThemeContext.get_for_stage(global.stage).scaleFactor;
 
         super({
             style: css({
@@ -179,8 +210,8 @@ class LogDisplay extends Widgets.Column {
                     child: new Widgets.Column({
                         ref: logMsgColumn,
                     }),
-                    hscrollbarPolicy: PolicyType.AUTOMATIC,
-                    vscrollbarPolicy: PolicyType.AUTOMATIC,
+                    hscrollbarPolicy: St.PolicyType.AUTOMATIC,
+                    vscrollbarPolicy: St.PolicyType.AUTOMATIC,
                     ...(SHELL_VERSION >= [51] ? {enableTouchScrolling: true} : {}),
                 })
             ],
@@ -227,7 +258,7 @@ class LogDisplay extends Widgets.Column {
 
     private _buildNewLogMessage(msg: LogCallbackArguments) {
         return new Widgets.Row({
-            xAlign: ActorAlign.FILL,
+            xAlign: Clutter.ActorAlign.FILL,
             style: css({
                 backgroundColor: {
                     'debug': "rgba(255,255,255,0.2)",
@@ -293,14 +324,14 @@ class LogDisplay extends Widgets.Column {
                 new Widgets.Label({
                     text: new Date().toLocaleTimeString(),
                     style: css({fontSize: '7pt'}),
-                    xAlign: ActorAlign.END,
+                    xAlign: Clutter.ActorAlign.END,
                 }),
             ],
         });
     }
 
     private get _scaleFactor() {
-        return St.ThemeContext.get_for_stage(global.stage as Stage).scaleFactor;
+        return St.ThemeContext.get_for_stage(global.stage).scaleFactor;
     }
 
     private _applySearch(query: string, opts?: {from?: number, to?: number}) {
@@ -328,7 +359,7 @@ class LogDisplay extends Widgets.Column {
     }
 
     updateAllocation() {
-        const margin = 15 * St.ThemeContext.get_for_stage(global.stage as Stage).scaleFactor;
+        const margin = 15 * St.ThemeContext.get_for_stage(global.stage).scaleFactor;
         const monitor = Main.layoutManager.primaryMonitor! ?? Main.layoutManager.monitors[0];
 
         if (monitor !== undefined) {

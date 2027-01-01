@@ -185,7 +185,7 @@ export function assert(condition: boolean, message?: string | {isWarning: boolea
             throw new Error(message ?? "Assertion error");
         } else if (typeof message === 'object') {
             if (message.isWarning) {
-                logger.warn("WARNING:", message.message);
+                logger.warn("WARNING:", message.message, '\n' + new Error().stack);
             } else {
                 throw new Error(message.message);
             }

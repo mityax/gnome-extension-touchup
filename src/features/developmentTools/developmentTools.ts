@@ -167,7 +167,7 @@ export class DevelopmentTools extends ExtensionFeature {
             }).catch((e) => void logger.error("Error during auto-hot-reloading extension: ", e));
 
             stopRebuildIndicator?.();
-        }, 500));
+        }, 300));
 
         this.pm.patch(() => {
             source.start()

@@ -201,7 +201,10 @@ export class PatchManager {
                 debugName: this._generatePatchDebugName(debugName),
             });
         } else {
-            DEBUG: assert(typeof prototype[methodName] !== 'undefined', `Prototype has no such method: ${methodName}`);
+            DEBUG: assert(
+                typeof prototype[methodName] !== 'undefined',
+                `Prototype <${prototype?.constructor?.name}> has no such method: ${methodName}`,
+            );
 
             return this.patch(() => {
                 this._injectionManager.overrideMethod(prototype, methodName, (orig: (...args: any) => any) => {
@@ -240,7 +243,10 @@ export class PatchManager {
                 debugName: this._generatePatchDebugName(debugName),
             });
         } else {
-            DEBUG: assert(typeof prototype[methodName] !== 'undefined', `Prototype has no such method: ${methodName}`);
+            DEBUG: assert(
+                typeof prototype[methodName] !== 'undefined',
+                `Prototype <${prototype?.constructor?.name}> has no such method: ${methodName}`,
+            );
 
             return this.patchMethod(prototype, methodName, function(this: UnknownClass, orig, ...args) {
                 const res = orig.call(this, ...args);
