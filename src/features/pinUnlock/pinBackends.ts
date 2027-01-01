@@ -40,7 +40,7 @@ export class PinpamPinBackend implements PinBackend {
             return false;
         }
 
-        return Ok; // && Ok.limit < Ok.used; - we only care whether a pin is provisioned for the current user; whether they're locked out is handled by PAM/GDM already
+        return !!Ok; // && Ok.limit < Ok.used; - we only care whether a pin is provisioned for the current user; whether they're locked out is handled by PAM/GDM already
     }
 
     isPinPrompt(question: string): boolean {

@@ -225,6 +225,21 @@ export const settings = {
          * Whether to enable the pin unlock feature.
          */
         enabled: new BoolSetting('pin-unlock-enabled', true),
+
+        /**
+         * Whether to enable pin unlocking only when in touch mode.
+         */
+        onlyInTouchMode: new BoolSetting('pin-unlock-only-in-touch-mode', true),
+
+        /**
+         * Whether to auto-submit the pin after the number of digits given by `pinLength`.
+         */
+        autoSubmit: new BoolSetting('pin-unlock-auto-submit', true),
+
+        /**
+         * The number of digits after which the code will be auto-submitted.
+         */
+        pinLength: new IntSetting('pin-unlock-pin-length', 6, 4, 32),
     },
 
     touchModeActions: {

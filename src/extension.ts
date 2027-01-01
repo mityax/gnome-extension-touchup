@@ -80,11 +80,12 @@ export default class TouchUpExtension extends Extension {
     private async defineServices() {
         await this.defineFeature({
             name: 'touch-mode-service',
-            create: pm => new TouchModeService(pm)
+            sessionModes: [SessionMode.user, SessionMode.unlockDialog],
+            create: pm => new TouchModeService(pm),
         });
         await this.defineFeature({
             name: 'notification-service',
-            create: pm => new NotificationService(pm)
+            create: pm => new NotificationService(pm),
         });
         await this.defineFeature({
             name: 'disable-panel-drag-service',

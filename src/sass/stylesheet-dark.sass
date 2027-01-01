@@ -116,18 +116,42 @@ StButton.message.touchup-notification--touched
 
 .touchup-pin-unlock-pad
     StButton
-        width: 60px
-        height: 60px
-        border-radius: 60px
-        margin: 5px
-        border: 2px transparent solid  // needed here for Blur My Shell to correctly handle the white border added below
-
-        &.bms-popup-blurred
-            border: 2px white solid
+        width: 72px
+        height: 72px
+        border-radius: 80px
+        margin: 4px
+        box-shadow: none
+        border: 2px transparent solid  // needed for Blur My Shell and consistent spacing
+        background-color: rgba(255, 255, 255, 0)
+        transition: background-color
+        transition-duration: 0.3s
 
         StIcon
             width: 20px
 
+        &:hover
+            background-color: rgba(255, 255, 255, 0.5)
+            transition-duration: 0.1s
+
     &__number-button
+        border: 2px rgba(255, 255, 255, 0.1) solid !important
 
+    &__dots-row
+        $dotSize: 15px
 
+        height: $dotSize + 2px
+        margin-top: 25px
+        margin-bottom: 35px
+
+        &__dot
+            width: calc($dotSize * 0.5)
+            height: calc($dotSize * 0.5)
+            border-radius: calc($dotSize)
+            border: 2px rgba(255, 255, 255, 0.3) solid
+            margin: 0 8px
+            transition: background-color
+            transition-duration: 0.3s
+
+            &--filled
+                // notice: filled dots are scaled up via JS
+                background-color: $light-theme-color
