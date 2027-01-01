@@ -234,7 +234,7 @@ export const settings = {
         /**
          * Whether to auto-submit the pin after the number of digits given by `pinLength`.
          */
-        autoSubmit: new BoolSetting('pin-unlock-auto-submit', true),
+        autoSubmit: new BoolSetting('pin-unlock-auto-submit', false),
 
         /**
          * The number of digits after which the code will be auto-submitted.
