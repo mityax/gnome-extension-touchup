@@ -132,16 +132,21 @@ export class OskSpaceBarIMESwitchingFeature extends ExtensionFeature {
 
         // Add the IME indicator widget to the space bar:
         this.subpm!.patch(() => {
-            const indicator = new Ref(this._buildIMEIndicator());
-            keyButton.add_child(indicator.current!)
-            return () => indicator.take()?.destroy();
+            const indicator = this._buildIMEIndicator();
+            if (!indicator)
+                return () => null;
+
+            keyButton.add_child(indicator);
+
+            const ref = new Ref(indicator);
+            return () => ref.take()?.destroy();
         })
     }
 
-    private _buildIMEIndicator() {
+    private _buildIMEIndicator(): St.Widget | null {
         const {sources, currentSource} = this._getInputSources();
 
-        if (!currentSource) return;
+        if (!currentSource) return null;
 
         const mode = settings.osk.spaceBarIMESwitching.indicatorMode.get();
         let markup = ''

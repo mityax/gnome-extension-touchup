@@ -5,7 +5,7 @@ import Clutter from "gi://Clutter";
 import {clamp} from "$src/utils/utils";
 import {findActorBy, SHELL_VERSION} from "$src/utils/shellUtils";
 import {css} from "$src/utils/ui/css";
-import {addLogCallback, LogCallback, LogCallbackArguments, removeLogCallback} from "$src/core/logging";
+import {addLogCallback, LogCallback, LogCallbackArguments, logger, removeLogCallback} from "$src/core/logging";
 import GObject from "gi://GObject";
 import {DevToolToggleButton} from "$src/features/developmentTools/developmentToolButton";
 import {Delay} from "$src/utils/delay";
@@ -27,7 +27,8 @@ export class DevelopmentLogDisplayButton extends DevToolToggleButton {
     private logDisplays: St.Widget[] = [];
     private readonly logAddedCallbacks: LogCallback[] = [];
     private readonly logCallbackId: number;
-    private readonly _systemLogHandlerId: number;
+    private _destroying: boolean = false;
+    private readonly _systemLogHandlerId?: number;
 
     constructor(props?: {initialValue?: boolean, onPressed?: (value: boolean) => void, ref?: Widgets.Ref<DevelopmentLogDisplayButton>}) {
         super({
@@ -49,18 +50,14 @@ export class DevelopmentLogDisplayButton extends DevToolToggleButton {
 
         this._onPressed(props?.initialValue ?? true);  // update initial visibility
 
-        this._systemLogHandlerId = GLib.log_set_handler(
+        /*this._systemLogHandlerId = GLib.log_set_handler(
             'Gjs',
             GLib.LogLevelFlags.LEVEL_CRITICAL | GLib.LogLevelFlags.LEVEL_WARNING,
             (domain, level, message) => {
                 GLib.log_default_handler(domain, level, message, null); // forward to default handler first
                 this._onSystemLogCaptured(level, message);
-            });
-
-        Delay.s(2)
-            .then(() => {
-                throw new Error("Test error");
-            });
+            },
+        );*/
     }
 
     private _addDisplays() {
@@ -113,18 +110,24 @@ export class DevelopmentLogDisplayButton extends DevToolToggleButton {
 
     /** Captures uncaught exception logs and adds them to all log displays. */
     private _onSystemLogCaptured(level: GLib.LogLevelFlags, message: string) {
-        if (message.includes(TouchUpExtension.instance!.metadata.uuid)) {  // filter by uuid as it's contained in file paths for stacktraces related to this extension
-            this.addLogItem({
-                level: level === GLib.LogLevelFlags.LEVEL_CRITICAL ? 'error' : 'warn',
-                tag: 'touchup',
-                formattedMessage: message,
-                rawArguments: [message],
+        if (message.includes(TouchUpExtension.instance!.metadata.uuid)) {  // filter by uuid as it's contained in file paths for stack traces related to this extension
+            GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
+                if (this._destroying) return GLib.SOURCE_REMOVE;
+                this.addLogItem({
+                    level: level === GLib.LogLevelFlags.LEVEL_CRITICAL ? 'error' : 'warn',
+                    tag: logger.tag,
+                    formattedMessage: message,
+                    rawArguments: [message],
+                });
+                return GLib.SOURCE_REMOVE;
             });
         }
     }
 
     vfunc_destroy() {
-        GLib.log_remove_handler('Gjs', this._systemLogHandlerId);
+        this._destroying = true;
+        if (this._systemLogHandlerId !== undefined)
+            GLib.log_remove_handler('Gjs', this._systemLogHandlerId);
         removeLogCallback(this.logCallbackId);
         this.logDisplays.forEach((d) => d.destroy());
         this.logDisplays = [];

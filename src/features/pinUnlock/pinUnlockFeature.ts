@@ -29,7 +29,6 @@ import {settings} from "$src/settings";
 import {debounce} from "$src/utils/debounce";
 import {clamp} from "$src/utils/utils";
 import Graphene from "gi://Graphene";
-import {logger} from "$src/core/logging";
 
 
 export class PinUnlockFeature extends ExtensionFeature {
@@ -58,9 +57,6 @@ export class PinUnlockFeature extends ExtensionFeature {
             autoSubmit: settings.pinUnlock.autoSubmit.get(),
             showSubmitButton: true,
         });
-        this._pinPad.connect("destroy", () => {
-            logger.info("destroyed!!");
-        })
 
         const self = this;
 
@@ -243,8 +239,10 @@ export class PinUnlockFeature extends ExtensionFeature {
 
     destroy() {
         this._hidePinPad();
+        super.destroy();
     }
 }
+
 
 
 class PinPad extends St.BoxLayout {

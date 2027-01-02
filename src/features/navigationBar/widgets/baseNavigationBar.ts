@@ -131,8 +131,8 @@ export default abstract class BaseNavigationBar<A extends St.Widget> extends Eve
     }
 
     destroy() {
-        this.actor.destroy();
         this.windowPositionTracker?.destroy();
+        this.actor.destroy();
         this._visible = false;
     }
 }

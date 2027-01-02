@@ -9,6 +9,7 @@ import TouchUpExtension from "$src/extension";
 import {TouchModeService} from "$src/services/touchModeService";
 import {devMode} from "$src/config";
 import {_TouchPadActor} from "$src/features/virtualTouchpad/touchPadActor";
+import {Ref} from "$src/utils/ui/widgets";
 
 
 export class VirtualTouchpadFeature extends ExtensionFeature {
@@ -39,7 +40,8 @@ export class VirtualTouchpadFeature extends ExtensionFeature {
                 this.openButton,
                 2,  // add after battery indicator and spacer
             );
-            return () => this.openButton?.destroy();
+            const ref = new Ref(this.openButton);
+            return () => ref.take()?.destroy();
         });
 
         this.pm.connectTo(global.backend.get_monitor_manager(), 'monitors-changed',

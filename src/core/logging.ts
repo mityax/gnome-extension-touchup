@@ -38,7 +38,7 @@ export function uninitLogger() {
  * Note: The logging methods are **not** optimized for speed (!)
  */
 export class Logger {
-    constructor(private tag: string) {}
+    constructor(readonly tag: string) {}
 
     /**
      * Log a debug-level message.
@@ -46,21 +46,21 @@ export class Logger {
      * This is a no-op in release builds.
      */
     debug(...text: any) {
-        DEBUG: this._log('debug', this._formatTag(), ...text);
+        DEBUG: this._log('debug', this.formatTag(), ...text);
     }
 
     /**
      * Perform an info-level log.
      */
     info(...text: any) {
-        this._log('info', this._formatTag(), ...text);
+        this._log('info', this.formatTag(), ...text);
     }
 
     /**
      * Log a warning message.
      */
     warn(...text: any) {
-        this._log('warn', this._formatTag(), 'WARNING:', ...text);
+        this._log('warn', this.formatTag(), 'WARNING:', ...text);
     }
 
     /**
@@ -75,7 +75,7 @@ export class Logger {
      * ```
      */
     error(...text: any) {
-        this._log('error', this._formatTag(), 'ERROR:', ...text);
+        this._log('error', this.formatTag(), 'ERROR:', ...text);
     }
 
     private _log(level: LogLevel, tag: string, ...text: any[]): string {
@@ -122,7 +122,7 @@ export class Logger {
         return msg;
     }
 
-    private _formatTag(subtag?: string) {
+    formatTag(subtag?: string) {
         return `[${this.tag}${subtag ? `:${subtag}` : ''}]`;
     }
 }

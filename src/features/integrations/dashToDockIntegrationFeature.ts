@@ -70,8 +70,11 @@ export class DashToDockIntegrationFeature extends ExtensionFeature {
         });
         this.pm.connectTo(TouchUpExtension.instance!, 'feature-disabled', (name) => {
             if (name === 'navigation-bar') {
-                this.pm.drop(navBarChangedConnectPatch);  // feature has been destroyed; no need to disconnect anymore
                 this._syncEnabled();
+
+                if (navBarChangedConnectPatch) {
+                    this.pm.drop(navBarChangedConnectPatch);  // feature has been destroyed; no need to disconnect anymore
+                }
             }
         });
     }

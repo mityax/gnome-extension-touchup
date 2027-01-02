@@ -3,6 +3,7 @@ import Clutter from "gi://Clutter";
 import {GrabHelper} from 'resource:///org/gnome/shell/ui/grabHelper.js';
 import EventEmitter from "../eventEmitter";
 import St from "gi://St";
+import {Ref} from "$src/utils/ui/widgets";
 
 const MIN_DIST = 1;  // minimum distance considered a movement, in touchpad coordinates
 
@@ -23,8 +24,8 @@ export class TouchpadSwipeGesture extends EventEmitter<{
     'update': [TouchpadSwipeGestureState],
     'end': [TouchpadSwipeGestureState],
 }> {
-    private _actor: Clutter.Actor;
-    private _allowedAxis: Axis | null;
+    private readonly _actor = new Ref<Clutter.Actor>();
+    private readonly _allowedAxis: Axis | null;
     private _state: TouchpadSwipeGestureState | null = null;
     private _consecutiveDelta: number = 0;
     private _grabHelper: GrabHelper;
@@ -34,12 +35,12 @@ export class TouchpadSwipeGesture extends EventEmitter<{
     }) {
         super();
 
-        this._actor = actor;
-        this._grabHelper = new GrabHelper(this._actor);
+        this._actor.set(actor);
+        this._grabHelper = new GrabHelper(this._actor.current!);
         this._allowedAxis = props?.axis ?? null;
 
         // @ts-ignore: type hints for `connectObject` missing
-        this._actor.connectObject('scroll-event', this._onScrollEvent.bind(this), this)
+        this._actor.current!.connectObject('scroll-event', this._onScrollEvent.bind(this), this)
     }
 
     private _onScrollEvent(_: Clutter.Actor, event: Clutter.Event) {
@@ -60,7 +61,7 @@ export class TouchpadSwipeGesture extends EventEmitter<{
             if (event.get_scroll_finish_flags() !== Clutter.ScrollFinishFlags.NONE)
                 this._resetState();
 
-            this._grabHelper.ungrab({ actor: this._actor });
+            this._grabHelper.ungrab({ actor: this._actor.current! });
 
             return Clutter.EVENT_PROPAGATE;
         }
@@ -90,7 +91,7 @@ export class TouchpadSwipeGesture extends EventEmitter<{
                 this._state = { ...this._state, state: 'finished' };
             }
 
-            this._grabHelper.ungrab({actor: this._actor});
+            this._grabHelper.ungrab({actor: this._actor.current!});
 
             this.emit('end', this._state);
 
@@ -115,11 +116,11 @@ export class TouchpadSwipeGesture extends EventEmitter<{
                 : 'vertical';
 
             if (this._allowedAxis === null || newState.axis === this._allowedAxis) {
-                this._grabHelper.grab({ actor: this._actor, focus: false });
+                this._grabHelper.grab({ actor: this._actor.current!, focus: false });
 
                 // [GrabHelper] sets keyboard focus, resulting in a temporary blue border; we just
                 // remove the 'focus' pseudo cass to reduce visual noise:
-                (this._actor as St.Widget).remove_style_pseudo_class("focus");
+                (this._actor.current! as St.Widget).remove_style_pseudo_class("focus");
 
                 this.emit('begin', newState);
             }
@@ -158,9 +159,11 @@ export class TouchpadSwipeGesture extends EventEmitter<{
     }
 
     destroy() {
-        this._grabHelper.ungrab({ actor: this._actor });
+        this._actor.applyAndDispose(actor => {
+            this._grabHelper.ungrab({ actor });
 
-        // @ts-ignore: type hints for `disconnectObject` missing
-        this._actor.disconnectObject(this);
+            // @ts-ignore: type hints for `disconnectObject` missing
+            actor.disconnectObject(this);
+        });
     }
 }

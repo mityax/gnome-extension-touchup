@@ -220,7 +220,7 @@ class SwipeGesturesHelper {
     private readonly onCollapse?: () => SwipeGesturesHelperCallbackFinishedResult;
     private readonly onEaseBackPosition?: () => void;
 
-    private readonly actor: St.Widget;
+    private readonly actor = new Ref<St.Widget>();
     private readonly scrollView?: St.ScrollView;
     private readonly gesture: Clutter.PanGesture;
     readonly recognizer: GestureRecognizer;
@@ -251,7 +251,7 @@ class SwipeGesturesHelper {
         onCollapse?: () => SwipeGesturesHelperCallbackFinishedResult,
         onEaseBackPosition?: () => void,
     }) {
-        this.actor = props.actor;
+        this.actor.set(props.actor);
         this.scrollView = props.scrollView;
 
         this.onMoveHorizontally = props.onMoveHorizontally;
@@ -375,9 +375,11 @@ class SwipeGesturesHelper {
     }
 
     destroy() {
-        this.actor.remove_action(this.gesture);
-        this.actor.remove_style_class_name("touchup-notification--touched");
-        this.signalIds.forEach((id) => this.actor.disconnect(id));
+        this.actor.applyAndDispose(actor => {
+            actor.remove_action(this.gesture);
+            actor.remove_style_class_name("touchup-notification--touched");
+            this.signalIds.forEach((id) => actor.disconnect(id));
+        })
 
         this.touchpadGesture.destroy();
     }
@@ -434,7 +436,7 @@ class SwipeGesturesHelper {
     }
 
     private _defaultOnEaseBackPosition() {
-        this.easeBackPositionOf(this.actor);
+        this.easeBackPositionOf(this.actor.current!);
     }
 
     public easeBackPositionOf(actor: Clutter.Actor) {
